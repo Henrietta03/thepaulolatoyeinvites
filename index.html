@@ -25,11 +25,11 @@ button{font:inherit}
 #env.opening{opacity:0;visibility:hidden;pointer-events:none}
 #env.back{transition:none}
 .ly{position:absolute;inset:0}
-.e-body{background:var(--damask),linear-gradient(160deg,#701526,#5a0f1c 50%,#420a15)}
+.e-body{background:linear-gradient(160deg,#701526,#5a0f1c 50%,#420a15)}
 .e-inside{background:linear-gradient(100deg,#1c0307,#3d0811 70%,#2a050c);clip-path:polygon(76% 0,100% 0,100% 100%,90% 100%,52% 45%)}
 .e-edge,.e-flap{transition:clip-path 1.25s cubic-bezier(.5,0,.3,1) .3s}
 .e-edge{background:linear-gradient(180deg,#e7c27a,#b8862f 50%,#e0b866);clip-path:polygon(75.6% 0,100% 0,100% 100%,89.6% 100%,51.4% 45%)}
-.e-flap{background:var(--damask),linear-gradient(200deg,#82192c,#640f1f 55%,#4c0a17);clip-path:polygon(76% 0,100% 0,100% 100%,90% 100%,52% 45%);filter:drop-shadow(-8px 0 12px #0009)}
+.e-flap{background:linear-gradient(200deg,#82192c,#640f1f 55%,#4c0a17);clip-path:polygon(76% 0,100% 0,100% 100%,90% 100%,52% 45%);filter:drop-shadow(-8px 0 12px #0009)}
 #env.opening .e-flap{clip-path:polygon(99% 0,100% 0,100% 100%,99.5% 100%,108% 45%)}
 #env.opening .e-edge{clip-path:polygon(98.6% 0,100% 0,100% 100%,99.1% 100%,107.4% 45%)}
 .deco{position:absolute;z-index:3;width:min(34vw,170px);opacity:.55;pointer-events:none}
@@ -161,8 +161,8 @@ button{font:inherit}
 
 /* ----- floating controls ----- */
 .fab{position:fixed;z-index:30;top:calc(14px + env(safe-area-inset-top,0px));height:44px;border-radius:22px;border:1px solid var(--gold);background:#3d0811cc;color:var(--gold2);cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
-#mute{left:calc(14px + env(safe-area-inset-left,0px));width:44px}
-#mute svg{width:20px;height:20px}
+#mute{left:calc(14px + env(safe-area-inset-left,0px));width:44px;padding:0;-webkit-appearance:none;appearance:none}
+#mute svg{width:22px;height:22px;flex:none;display:block}
 #back{left:calc(66px + env(safe-area-inset-left,0px));padding:0 14px 0 8px;gap:7px;font:600 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
 #back svg{width:24px;height:24px}
 body.opened #back{opacity:1;visibility:visible}
@@ -212,8 +212,6 @@ body.opened #dots{opacity:1;visibility:visible}
   <div class="ly e-inside"></div>
   <div class="ly e-edge"></div>
   <div class="ly e-flap"></div>
-  <svg class="deco tl" viewBox="0 0 120 120"><g fill="none" stroke="#d9b26a" stroke-width="1.1" stroke-linecap="round"><path d="M10 110C30 70 60 40 110 20"/><path d="M30 80l-12-14M30 80l16-6M48 62l-10-16M48 62l18-4M66 46l-6-16M66 46l18-2M84 34l-2-14M84 34l16 2"/></g></svg>
-  <svg class="deco br" viewBox="0 0 120 120"><g fill="none" stroke="#d9b26a" stroke-width="1.1" stroke-linecap="round"><path d="M10 110C30 70 60 40 110 20"/><path d="M30 80l-12-14M30 80l16-6M48 62l-10-16M48 62l18-4M66 46l-6-16M66 46l18-2M84 34l-2-14M84 34l16 2"/></g></svg>
 </div>
 <div id="sound" class="hide">&#9835; Tap anywhere for music</div>
 
@@ -343,8 +341,8 @@ var KEY=((location.hash||'').slice(1)||new URLSearchParams(location.search).get(
 var GUEST=GUESTS[KEY]||null;
 addEventListener('hashchange',function(){location.reload()});
 var REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>';
-var ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+var ICON_ON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ecd29a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>';
+var ICON_OFF='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ecd29a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 $('mute').innerHTML=ICON_ON;
 function rnd(a,b){return a+Math.random()*(b-a)}
 var SVGNS='http://www.w3.org/2000/svg';
@@ -368,7 +366,7 @@ function buildGarland(){}
 (function(){var s=$('tree');
 var hg=el('radialGradient',{id:'halo'},s);el('stop',{offset:0,'stop-color':'#ffd9b0','stop-opacity':.35},hg);el('stop',{offset:.5,'stop-color':'#ff9e8a','stop-opacity':.1},hg);el('stop',{offset:1,'stop-color':'#ff9e8a','stop-opacity':0},hg);
 el('ellipse',{cx:150,cy:200,rx:175,ry:205,fill:'url(#halo)'},s);
-var tg=el('linearGradient',{id:'treeG',x1:0,y1:0,x2:1,y2:0},s);[['0','#2a080d'],['.5','#5a1a1e'],['1','#24060b']].forEach(function(o){el('stop',{offset:o[0],'stop-color':o[1]},tg)});
+var tg=el('linearGradient',{id:'treeG',x1:0,y1:0,x2:1,y2:0},s);[['0','#0d2a18'],['.5','#1f5a34'],['1','#0b2414']].forEach(function(o){el('stop',{offset:o[0],'stop-color':o[1]},tg)});
 function hw(y){return Math.max(0,(y-40)/300*138)}
 var d='M150 40';for(var y=40;y<=340;y+=4){d+='L'+(150-hw(y)-Math.sin(y/9)*1.5).toFixed(1)+' '+y}
 for(y=340;y>=40;y-=4){d+='L'+(150+hw(y)+Math.sin(y/9)*1.5).toFixed(1)+' '+y}
