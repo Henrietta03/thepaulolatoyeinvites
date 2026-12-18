@@ -29,12 +29,12 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#7a14
 
 
 /* ---------- hanging polaroids ---------- */
-.line{position:relative;width:100vw;height:clamp(178px,27vh,236px);margin:-8px 0 6px;flex:none;pointer-events:none}
+.line{position:relative;width:100vw;height:clamp(196px,30vh,262px);margin:-8px 0 6px;flex:none;pointer-events:none}
 .line svg.thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pol{position:absolute;left:0;top:0;width:var(--pw);transform-origin:50% -10px;will-change:transform}
 .pol .ph{background:#fbf7ef;padding:6px 6px 22px;box-shadow:0 10px 22px #0008,0 2px 4px #0006;position:relative}
 .pol .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#fff3 0,transparent 40%);pointer-events:none}
-.pol img,.pol .ph-empty{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#2a050c}
+.pol img,.pol .ph-empty{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#2a050c}
 .pol .ph-empty{background:radial-gradient(circle at 30% 25%,#8e1a2e,#3d0811 75%);display:flex;align-items:center;justify-content:center;color:#ecd29a;font:italic 13px 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em}
 .pol .cap{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:17px 'Mrs Saint Delafield',cursive;color:#6b0f1e;line-height:1}
 .pol .clip{position:absolute;left:50%;top:-15px;width:11px;height:27px;margin-left:-5.5px;border-radius:2px;background:linear-gradient(90deg,#8a6424,#ecd29a 45%,#b8862f 60%,#7a5518);box-shadow:0 2px 3px #0007;z-index:2}
@@ -220,7 +220,9 @@ var GUESTS={
 
 // ===== Photos for the hanging polaroids on the opener: add files to the photos folder =====
 var PHOTOS=[
-  // {src:"photos/1.jpg", caption:"Christmas 2025"},
+  {src:"photos/1.jpg"},
+  {src:"photos/2.jpg"},
+  // add more like: {src:"photos/3.jpg", caption:"Christmas 2025"},
 ];
 
 var $=function(i){return document.getElementById(i)};
@@ -254,7 +256,7 @@ function fill(el){var p=pick();el.innerHTML='<div class="clip"></div><div class=
 if(p.empty)el.querySelector('.ph-empty').textContent=p.label;else el.querySelector('img').src=p.src;
 el.querySelector('.cap').textContent=p.caption||''}
 function make(){var el=document.createElement('div');el.className='pol';fill(el);line.appendChild(el);return{el:el,sw:Math.random()*6.28,amp:2.5+Math.random()*3,tilt:(Math.random()-.5)*7}}
-function layout(){W=line.clientWidth;H=line.clientHeight;pw=Math.round(Math.min(120,Math.max(84,W*.23)));line.style.setProperty('--pw',pw+'px');
+function layout(){W=line.clientWidth;H=line.clientHeight;pw=Math.round(Math.min(112,Math.max(82,W*.22)));line.style.setProperty('--pw',pw+'px');
 gap=pw*1.38;sag=Math.min(44,H*.19);
 path.setAttribute('d','M-20 '+(y0-2)+' Q '+W/2+' '+(y0+2*sag)+' '+(W+20)+' '+(y0-2));
 var need=Math.ceil(W/gap)+2;while(items.length<need)items.push(make())}
