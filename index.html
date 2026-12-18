@@ -25,11 +25,11 @@ button{font:inherit}
 #env.opening{opacity:0;visibility:hidden;pointer-events:none}
 #env.back{transition:none}
 .ly{position:absolute;inset:0}
-.e-body{background:linear-gradient(160deg,#701526,#5a0f1c 50%,#420a15)}
+.e-body{background:var(--damask),linear-gradient(160deg,#701526,#5a0f1c 50%,#420a15)}
 .e-inside{background:linear-gradient(100deg,#1c0307,#3d0811 70%,#2a050c);clip-path:polygon(76% 0,100% 0,100% 100%,90% 100%,52% 45%)}
 .e-edge,.e-flap{transition:clip-path 1.25s cubic-bezier(.5,0,.3,1) .3s}
 .e-edge{background:linear-gradient(180deg,#e7c27a,#b8862f 50%,#e0b866);clip-path:polygon(75.6% 0,100% 0,100% 100%,89.6% 100%,51.4% 45%)}
-.e-flap{background:linear-gradient(200deg,#82192c,#640f1f 55%,#4c0a17);clip-path:polygon(76% 0,100% 0,100% 100%,90% 100%,52% 45%);filter:drop-shadow(-8px 0 12px #0009)}
+.e-flap{background:var(--damask),linear-gradient(200deg,#82192c,#640f1f 55%,#4c0a17);clip-path:polygon(76% 0,100% 0,100% 100%,90% 100%,52% 45%);filter:drop-shadow(-8px 0 12px #0009)}
 #env.opening .e-flap{clip-path:polygon(99% 0,100% 0,100% 100%,99.5% 100%,108% 45%)}
 #env.opening .e-edge{clip-path:polygon(98.6% 0,100% 0,100% 100%,99.1% 100%,107.4% 45%)}
 .deco{position:absolute;z-index:3;width:min(34vw,170px);opacity:.55;pointer-events:none}
