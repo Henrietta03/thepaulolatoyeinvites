@@ -19,7 +19,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#7a14
 #gate.gone{opacity:0;visibility:hidden}
 .frame{position:absolute;inset:18px;border:1px solid #b8862f88;pointer-events:none}
 .frame::after{content:"";position:absolute;inset:6px;border:1px solid #b8862f44}
-.seal{display:block;margin:0 auto;width:96px;height:96px;border:0;background:none;cursor:pointer;padding:0;animation:breathe 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 24px #000a)}
+.seal{display:block;margin:0 auto;width:clamp(150px,40vw,176px);height:clamp(150px,40vw,176px);border:0;background:none;cursor:pointer;padding:0;animation:breathe 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 24px #000a)}
 @keyframes breathe{50%{transform:scale(1.05)}}
 #gdear{font-style:italic;font-size:24px;color:var(--gold2);margin:22px 0 0;letter-spacing:.03em}
 #gate .inv{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(23px,6.5vw,38px);letter-spacing:.03em;margin:22px 0 12px;line-height:1.18}
@@ -106,7 +106,13 @@ textarea{min-height:64px;resize:vertical}
 <div id="gate">
   <div class="frame"></div>
   <div class="line" id="line" aria-hidden="true"><svg class="thread"><path id="threadPath" fill="none" stroke="#ecd29a" stroke-opacity=".75" stroke-width="1.2"/></svg></div>
-      <svg class="logosvg" viewBox="0 0 220 142" role="img" aria-label="House of POF">
+  <button class="seal" id="open" aria-label="Open invitation">
+    <svg viewBox="0 0 150 150" width="100%" height="100%" style="display:block" aria-hidden="true">
+      <defs><radialGradient id="g" cx="35%" cy="30%"><stop offset="0" stop-color="#f4e3ab"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#7d5a17"/></radialGradient></defs>
+      <path d="M139.0 75.0L141.0 78.5L142.3 82.1L142.6 85.7L141.8 89.2L139.9 92.4L137.2 95.2L134.1 97.7L131.1 100.0L128.5 102.2L126.5 104.8L125.3 107.7L124.6 111.1L124.2 114.8L123.6 118.8L122.5 122.5L120.7 125.7L118.1 128.2L114.8 129.7L111.0 130.4L107.0 130.4L103.1 130.2L99.6 130.1L96.3 130.6L93.5 131.8L90.7 133.7L88.0 136.2L85.1 138.9L82.0 141.3L78.6 142.9L75.0 143.5L71.4 142.9L68.0 141.3L64.9 138.9L62.0 136.2L59.3 133.7L56.5 131.8L53.7 130.6L50.4 130.1L46.9 130.2L43.0 130.4L39.0 130.4L35.2 129.7L31.9 128.2L29.3 125.7L27.5 122.5L26.4 118.8L25.8 114.8L25.4 111.1L24.7 107.7L23.5 104.8L21.5 102.2L18.9 100.0L15.9 97.7L12.8 95.2L10.1 92.4L8.2 89.2L7.4 85.7L7.7 82.1L9.0 78.5L11.0 75.0L13.1 71.8L15.0 68.7L16.2 65.7L16.6 62.6L16.3 59.3L15.5 55.7L14.6 51.8L14.1 47.9L14.4 44.1L15.7 40.8L18.0 38.0L21.1 35.8L24.7 34.3L28.5 33.1L32.0 32.0L35.0 30.6L37.5 28.7L39.5 26.2L41.3 23.0L43.0 19.6L45.0 16.2L47.5 13.2L50.5 11.1L53.9 10.1L57.6 10.1L61.4 11.0L65.1 12.5L68.6 14.0L71.9 15.1L75.0 15.5L78.1 15.1L81.4 14.0L84.9 12.5L88.6 11.0L92.4 10.1L96.1 10.1L99.5 11.1L102.5 13.2L105.0 16.2L107.0 19.6L108.7 23.0L110.5 26.2L112.5 28.7L115.0 30.6L118.0 32.0L121.5 33.1L125.3 34.3L128.9 35.8L132.0 38.0L134.3 40.8L135.6 44.1L135.9 47.9L135.4 51.8L134.5 55.7L133.7 59.3L133.4 62.6L133.8 65.7L135.0 68.7L136.9 71.8Z" fill="url(#g)"/>
+      <circle cx="75" cy="75" r="55" fill="none" stroke="#6b4c10" stroke-opacity=".55" stroke-width="2"/>
+      <circle cx="75" cy="75" r="51" fill="none" stroke="#fff3c4" stroke-opacity=".45" stroke-width="1"/>
+      <svg x="22.7" y="41.8" width="106" height="68.4" viewBox="0 0 220 142" style="color:#fff3c4" opacity=".5">
       <path d="M36 64L110 18 184 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
       <path d="M146 40V23h11v24" fill="none" stroke="currentColor" stroke-width="4.5"/>
       <text x="98" y="90" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="18" letter-spacing="1" fill="currentColor">HOUSE OF</text>
@@ -114,12 +120,14 @@ textarea{min-height:64px;resize:vertical}
       <path d="M180 86c-6-5-11-8.5-11-13.5a5.5 5.5 0 0 1 11-2a5.5 5.5 0 0 1 11 2c0 5-5 8.5-11 13.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
       <text x="104" y="136" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="58" fill="currentColor">POF</text>
     </svg>
-  <button class="seal" id="open" aria-label="Open invitation">
-    <svg viewBox="0 0 150 150" width="100%" height="100%" style="display:block" aria-hidden="true">
-      <defs><radialGradient id="g" cx="35%" cy="30%"><stop offset="0" stop-color="#f4e3ab"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#7d5a17"/></radialGradient></defs>
-      <path d="M139.0 75.0L141.0 78.5L142.3 82.1L142.6 85.7L141.8 89.2L139.9 92.4L137.2 95.2L134.1 97.7L131.1 100.0L128.5 102.2L126.5 104.8L125.3 107.7L124.6 111.1L124.2 114.8L123.6 118.8L122.5 122.5L120.7 125.7L118.1 128.2L114.8 129.7L111.0 130.4L107.0 130.4L103.1 130.2L99.6 130.1L96.3 130.6L93.5 131.8L90.7 133.7L88.0 136.2L85.1 138.9L82.0 141.3L78.6 142.9L75.0 143.5L71.4 142.9L68.0 141.3L64.9 138.9L62.0 136.2L59.3 133.7L56.5 131.8L53.7 130.6L50.4 130.1L46.9 130.2L43.0 130.4L39.0 130.4L35.2 129.7L31.9 128.2L29.3 125.7L27.5 122.5L26.4 118.8L25.8 114.8L25.4 111.1L24.7 107.7L23.5 104.8L21.5 102.2L18.9 100.0L15.9 97.7L12.8 95.2L10.1 92.4L8.2 89.2L7.4 85.7L7.7 82.1L9.0 78.5L11.0 75.0L13.1 71.8L15.0 68.7L16.2 65.7L16.6 62.6L16.3 59.3L15.5 55.7L14.6 51.8L14.1 47.9L14.4 44.1L15.7 40.8L18.0 38.0L21.1 35.8L24.7 34.3L28.5 33.1L32.0 32.0L35.0 30.6L37.5 28.7L39.5 26.2L41.3 23.0L43.0 19.6L45.0 16.2L47.5 13.2L50.5 11.1L53.9 10.1L57.6 10.1L61.4 11.0L65.1 12.5L68.6 14.0L71.9 15.1L75.0 15.5L78.1 15.1L81.4 14.0L84.9 12.5L88.6 11.0L92.4 10.1L96.1 10.1L99.5 11.1L102.5 13.2L105.0 16.2L107.0 19.6L108.7 23.0L110.5 26.2L112.5 28.7L115.0 30.6L118.0 32.0L121.5 33.1L125.3 34.3L128.9 35.8L132.0 38.0L134.3 40.8L135.6 44.1L135.9 47.9L135.4 51.8L134.5 55.7L133.7 59.3L133.4 62.6L133.8 65.7L135.0 68.7L136.9 71.8Z" fill="url(#g)"/>
-      <circle cx="75" cy="75" r="44" fill="none" stroke="#6b4c10" stroke-opacity=".55" stroke-width="2"/>
-      <circle cx="75" cy="75" r="38" fill="none" stroke="#fff3c4" stroke-opacity=".45" stroke-width="1"/>
+      <svg x="22" y="41" width="106" height="68.4" viewBox="0 0 220 142" style="color:#3a2504">
+      <path d="M36 64L110 18 184 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M146 40V23h11v24" fill="none" stroke="currentColor" stroke-width="4.5"/>
+      <text x="98" y="90" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="18" letter-spacing="1" fill="currentColor">HOUSE OF</text>
+      <path d="M153 83h13" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M180 86c-6-5-11-8.5-11-13.5a5.5 5.5 0 0 1 11-2a5.5 5.5 0 0 1 11 2c0 5-5 8.5-11 13.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      <text x="104" y="136" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="58" fill="currentColor">POF</text>
+    </svg>
     </svg>
   </button>
   <p id="gdear" hidden></p>
