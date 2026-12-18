@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>House of POF Christmas Party RSVP</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500&family=Mrs+Saint+Delafield&family=Playfair+Display:wght@400;500;700&family=Montserrat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500;600;700&family=Mrs+Saint+Delafield&family=Playfair+Display:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--em:#6b0f1e;--em2:#3d0811;--em3:#1c0307;--gold:#b8862f;--gold2:#ecd29a;--ivory:#f6ece0;--ink:#6b0f1e;--sans:'Montserrat',system-ui,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--em:#6b0f1e;--em2:#3d0811;--em3:#1c0307;--gold:#b8862f;--gold2:#ecd29a;--ivory:#f6ece0;--ink:#6b0f1e;--sans:'Cinzel','Times New Roman',serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#7a1426 0,var(--em2) 55%,var(--em3) 100%) fixed;background-color:var(--em3);color:var(--ivory);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;overflow-x:hidden}
@@ -22,7 +22,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#7a14
 .seal{display:block;margin:0 auto;width:96px;height:96px;border:0;background:none;cursor:pointer;padding:0;animation:breathe 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 24px #000a)}
 @keyframes breathe{50%{transform:scale(1.05)}}
 #gdear{font-style:italic;font-size:24px;color:var(--gold2);margin:22px 0 0;letter-spacing:.03em}
-#gate .inv{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:38px;letter-spacing:.04em;margin:24px 0 10px;line-height:1.15}
+#gate .inv{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(23px,6.5vw,38px);letter-spacing:.03em;margin:22px 0 12px;line-height:1.18}
 #gdear:not([hidden])+.inv{margin-top:4px}
 .hint{font-family:'Cinzel','Times New Roman',serif;font-weight:500;font-size:11.5px!important;letter-spacing:.26em;text-transform:uppercase;font-size:12px;color:var(--gold2);opacity:.85;margin:0}
 .hint.s{margin-top:10px;opacity:.55}
@@ -123,7 +123,7 @@ textarea{min-height:64px;resize:vertical}
     </svg>
   </button>
   <p id="gdear" hidden></p>
-  <p class="inv gold">You are cordially invited</p>
+  <p class="inv gold">You are cordially invited<br>to Fikayo&rsquo;s Christmas Party</p>
   <p class="hint">Touch the seal to open</p>
   <p class="hint s">Best enjoyed with sound</p>
 </div>
@@ -204,12 +204,12 @@ var PARTY={
   whatsapp:"",                       // host's WhatsApp number, digits only, e.g. 2348012345678 (blank = guest picks the chat)
   date:"Friday, 25 December 2026",
   shortDate:"Fri, 25 Dec",
-  time:"To be shared",
+  time:"12:00 pm",
   place:"Address to be shared",
   dress:"Festive red, green, gold or white",
   rsvpBy:"Monday, 21 December",
   calDay:"20261225",                 // all-day calendar entry while the time is not set
-  start:"", end:""                   // once the time is set, e.g. "20261225T160000Z" and "20261225T220000Z" (UTC)
+  start:"20261225T110000Z", end:"20261225T170000Z"  // calendar entry in UTC: 12 pm to 6 pm Lagos time
 };
 // ===== Guests: personal link is the page link + #key, e.g. …#ada =====
 var GUESTS={
@@ -222,6 +222,7 @@ var GUESTS={
 var PHOTOS=[
   {src:"photos/1.jpg"},
   {src:"photos/2.jpg"},
+  {src:"photos/3.jpg"},
   // add more like: {src:"photos/3.jpg", caption:"Christmas 2025"},
 ];
 
@@ -337,8 +338,8 @@ var p=[];for(var i=0;i<n;i++){var a=Math.random()*6.28,v=Math.random()*8+2;p.pus
 var f=0;(function loop(){x.clearRect(0,0,cv.width,cv.height);p.forEach(function(q){q.vy+=.18;q.vx*=.99;q.x+=q.vx;q.y+=q.vy;q.r+=.15;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;x.globalAlpha=Math.max(0,1-f/130);x.fillRect(0,0,q.w,q.h*Math.abs(Math.cos(q.r*1.3))+1);x.restore()});
 if(++f<130)requestAnimationFrame(loop);else cv.remove()})()}
 
-// ---------- countdown (to Dec 25, 2026; time TBA so local midnight) ----------
-(function(){var T=new Date(2026,11,25,0,0,0).getTime(),el=$('count');
+// ---------- countdown (to 12 pm Lagos time, Dec 25, 2026) ----------
+(function(){var T=Date.UTC(2026,11,25,11,0,0),el=$('count');
 function u(){var d=T-Date.now();if(d<=0){el.innerHTML='<b style="font-size:22px;font-style:italic;color:#6b0f1e">Merry Christmas</b>';return}
 var h='';[['days',86400000],['hours',3600000],['min',60000],['sec',1000]].forEach(function(a){var n=Math.floor(d/a[1]);d-=n*a[1];h+='<div><b>'+n+'</b>'+a[0]+'</div>'});el.innerHTML=h}
 u();setInterval(u,1000)})();
@@ -362,7 +363,7 @@ body:JSON.stringify({name:name,response:choice,guests:g,note:msg,invite:GUEST?KE
 btn.disabled=false;btn.textContent='RSVP';
 $('formcard').style.display='none';$('done').style.display='block';$('cpmsg').textContent='';
 $('doneT').textContent={yes:'Delighted',maybe:'Hope to see you',no:'With love'}[choice];
-var p={yes:'Thank you, '+name+'. We have you down for '+g+(g>1?' guests':' guest')+'. The time and address will follow shortly.',
+var p={yes:'Thank you, '+name+'. We have you down for '+g+(g>1?' guests':' guest')+'. The address will follow shortly.',
 maybe:'Thank you, '+name+'. We have you as a maybe. Please let us know once you can confirm.',
 no:'Thank you for letting us know, '+name+'. You will be missed, and we are sending you warm wishes this season.'}[choice];
 if(!saved)p+=' To be sure the hosts receive your reply, please also send it on WhatsApp.';
