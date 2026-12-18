@@ -2,128 +2,231 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>House of POF Christmas Party RSVP</title>
+<title>Fikayo's Christmas Party · House of POF</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500;600;700&family=Mrs+Saint+Delafield&family=Playfair+Display:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#2a050c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500;600;700&family=Mrs+Saint+Delafield&family=Playfair+Display:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--em:#6b0f1e;--em2:#3d0811;--em3:#1c0307;--gold:#b8862f;--gold2:#ecd29a;--ivory:#f6ece0;--ink:#6b0f1e;--sans:'Cinzel','Times New Roman',serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--deep:#2a050c;--bur:#5a0f1c;--bur2:#4a0a16;--cream:#f6ece0;--gold:#b8862f;--gold2:#ecd29a;--ink:#6b0f1e;--rose:#e9c3ad;--sans:'Cinzel','Times New Roman',serif;--script:'Great Vibes',cursive;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#7a1426 0,var(--em2) 55%,var(--em3) 100%) fixed;background-color:var(--em3);color:var(--ivory);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;overflow-x:hidden}
-#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
-.gold{background:linear-gradient(120deg,#9a6a22,#e0b866 45%,#b07a2a 70%,#d9a952);-webkit-background-clip:text;background-clip:text;color:transparent}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;overflow-x:hidden}
+body:not(.opened){overflow:hidden;height:100svh}
+html.snap{scroll-snap-type:y proximity}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:15}
 
-/* ---------- opener ---------- */
-#gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#7a1426,var(--em2) 60%,var(--em3));text-align:center;padding:24px;transition:opacity 1.2s,visibility 1.2s}
-#gate.gone{opacity:0;visibility:hidden}
-.frame{position:absolute;inset:18px;border:1px solid #b8862f88;pointer-events:none}
-.frame::after{content:"";position:absolute;inset:6px;border:1px solid #b8862f44}
-.seal{display:block;margin:0 auto;width:clamp(150px,40vw,176px);height:clamp(150px,40vw,176px);border:0;background:none;cursor:pointer;padding:0;animation:breathe 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 24px #000a)}
-@keyframes breathe{50%{transform:scale(1.05)}}
-#gdear{font-style:italic;font-size:24px;color:var(--gold2);margin:22px 0 0;letter-spacing:.03em}
-#gate .inv{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(23px,6.5vw,38px);letter-spacing:.03em;margin:22px 0 12px;line-height:1.18}
-#gdear:not([hidden])+.inv{margin-top:4px}
-.hint{font-family:'Cinzel','Times New Roman',serif;font-weight:500;font-size:11.5px!important;letter-spacing:.26em;text-transform:uppercase;font-size:12px;color:var(--gold2);opacity:.85;margin:0}
-.hint.s{margin-top:10px;opacity:.55}
+/* ================= ENVELOPE ================= */
+#env{position:fixed;inset:0;z-index:20;perspective:1800px;overflow:hidden;background:#1c0307;transition:opacity .9s ease .2s,visibility 0s linear 1.1s}
+#env.gone{opacity:0;visibility:hidden;pointer-events:none}
+#env:not(.gone){transition:opacity .6s ease,visibility 0s}
+.fw{position:absolute;inset:0;filter:drop-shadow(0 6px 10px #0009);transition:transform 1.1s cubic-bezier(.55,.05,.3,1),opacity .9s ease}
+.fw .fl{position:absolute;inset:0;background:var(--damask),var(--shade)}
+.fw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fw svg path{fill:none;stroke:#d4a85a;stroke-opacity:.55;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.f-back .fl{--shade:radial-gradient(ellipse at 50% 50%,#3a0710,#22040a 80%)}
+.f-left{transform-origin:0 50%;z-index:1}
+.f-left .fl{clip-path:polygon(0 0,51% 50%,0 100%);--shade:linear-gradient(90deg,#4c0b17,#691323 80%)}
+.f-right{transform-origin:100% 50%;z-index:1}
+.f-right .fl{clip-path:polygon(100% 0,49% 50%,100% 100%);--shade:linear-gradient(270deg,#4c0b17,#691323 80%)}
+.f-bot{transform-origin:50% 100%;z-index:2}
+.f-bot .fl{clip-path:polygon(0 100%,50% 46%,100% 100%);--shade:linear-gradient(0deg,#520c19,#73162a 90%)}
+.f-top{transform-origin:50% 0;z-index:3}
+.f-top .fl{clip-path:polygon(0 0,100% 0,50% 56%);--shade:linear-gradient(180deg,#5c0e1d,#7a1728 85%)}
+.band{position:absolute;left:0;right:0;top:50%;height:46px;margin-top:-23px;z-index:4;
+  background:repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 5px),linear-gradient(180deg,#3d0811,#8a1a2d 30%,#a52a40 48%,#7a1426 70%,#3a0710);
+  box-shadow:0 4px 10px #0008;transition:transform .9s cubic-bezier(.6,0,.4,1),opacity .7s}
+.bow{position:absolute;left:50%;top:50%;width:min(86vw,360px);transform:translate(-50%,-50%);z-index:5;overflow:visible;filter:drop-shadow(0 8px 12px #000a)}
+.bow g{transform-box:fill-box;transition:transform 1s cubic-bezier(.6,0,.4,1),opacity .8s}
+.bow .bl{transform-origin:100% 50%}.bow .br{transform-origin:0 50%}
+.holly{position:absolute;left:50%;top:50%;width:min(36vw,150px);transform:translate(4%,4%);z-index:6;filter:drop-shadow(0 4px 6px #0009);transition:transform .8s,opacity .6s}
+.seal{position:absolute;left:50%;top:50%;width:clamp(116px,31vw,140px);height:clamp(116px,31vw,140px);transform:translate(-50%,-50%);z-index:7;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 10px 18px #000b);transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .6s}
+.seal svg{display:block;width:100%;height:100%}
+.seal .pulse{transform-origin:50% 50%;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.045)}}
+.seal:hover{transform:translate(-50%,-50%) scale(1.04)}
+.env-top{position:absolute;left:0;right:0;top:calc(9% + env(safe-area-inset-top,0px));text-align:center;z-index:8;transition:opacity .6s}
+.env-top .dear{font:italic 500 24px 'Cormorant Garamond',serif;color:var(--gold2);margin:0 0 6px}
+.env-top .who{font:600 12px var(--sans);letter-spacing:.32em;color:var(--gold2);margin:0}
+.env-top .who b{display:block;font:400 clamp(40px,11vw,54px)/1.05 var(--script);letter-spacing:0;margin-top:8px}
+.env-hint{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom,0px));text-align:center;z-index:8;transition:opacity .6s}
+.env-hint p{margin:0;font:500 11.5px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold2)}
+.env-hint p+p{margin-top:10px;opacity:.6}
+/* opening sequence */
+#env.opening .seal{transform:translate(-50%,-50%) scale(1.25);opacity:0}
+#env.opening .holly{transform:translate(30%,60%) rotate(20deg);opacity:0}
+#env.opening .bow .bl{transform:translateX(-70vw) rotate(-25deg);opacity:0}
+#env.opening .bow .br{transform:translateX(70vw) rotate(25deg);opacity:0}
+#env.opening .bow .knot{opacity:0;transition:opacity .3s}
+#env.opening .band{transform:scaleX(0);opacity:0}
+#env.opening .env-top,#env.opening .env-hint{opacity:0}
+#env.opening .f-top{transform:rotateX(-178deg);opacity:.0;transition-delay:.45s,.95s}
+#env.opening .f-left{transform:rotateY(-110deg);opacity:0;transition-delay:.95s,1.2s}
+#env.opening .f-right{transform:rotateY(110deg);opacity:0;transition-delay:.95s,1.2s}
+#env.opening .f-bot{transform:rotateX(110deg);opacity:0;transition-delay:1.05s,1.25s}
 
+/* ================= PAGES ================= */
+.page{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:76px 16px 64px;scroll-snap-align:start;overflow:hidden}
+.emb{background:radial-gradient(ellipse at 50% 38%,#6b1323 0,#4a0a16 55%,#26040a 100%)}
+.emb::before{content:"";position:absolute;inset:0;background:var(--damask);opacity:.9;pointer-events:none}
+.emb .frame{position:absolute;inset:16px;border:1px solid #e9c3ad40;border-radius:6px;pointer-events:none}
+.corner{position:absolute;width:clamp(70px,20vw,110px);height:clamp(70px,20vw,110px);pointer-events:none;opacity:.8}
+.corner.tl{top:8px;left:8px}.corner.tr{top:8px;right:8px;transform:scaleX(-1)}.corner.bl{bottom:8px;left:8px;transform:scaleY(-1)}.corner.br{bottom:8px;right:8px;transform:scale(-1)}
+.inner{position:relative;z-index:2;width:100%;max-width:440px;text-align:center}
+.rg{background:linear-gradient(120deg,#c08f73,#f6dcc6 42%,#b97f62 68%,#efcdb3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gd{background:linear-gradient(120deg,#9a6a22,#e0b866 45%,#b07a2a 70%,#d9a952);-webkit-background-clip:text;background-clip:text;color:transparent}
+.caps{font:600 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;margin:0}
+.script{font-family:var(--script);font-weight:400;line-height:1;margin:0}
+.ttl{margin:0 0 22px}
+.ttl small{display:block;font:400 30px var(--script);margin-bottom:-14px;padding-right:44%}
+.ttl span{font:400 clamp(66px,19vw,86px)/1 var(--script)}
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1s ease;transition-delay:calc(var(--d,0) * 1s)}
+.in .rv{opacity:1;transform:none}
 
-/* ---------- hanging polaroids ---------- */
-.line{position:relative;width:100vw;height:clamp(196px,30vh,262px);margin:-8px 0 6px;flex:none;pointer-events:none}
-.pol{pointer-events:auto;cursor:zoom-in}
-.pol:hover .ph{box-shadow:0 14px 28px #000a,0 2px 4px #0006}
-.line svg.thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pol{position:absolute;left:0;top:0;width:var(--pw);transform-origin:50% -10px;will-change:transform}
-.pol .ph{background:#fbf7ef;padding:6px 6px 22px;box-shadow:0 10px 22px #0008,0 2px 4px #0006;position:relative}
-.pol .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#fff3 0,transparent 40%);pointer-events:none}
-.pol img,.pol .ph-empty{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#2a050c}
-.pol .ph-empty{background:radial-gradient(circle at 30% 25%,#8e1a2e,#3d0811 75%);display:flex;align-items:center;justify-content:center;color:#ecd29a;font:italic 13px 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em}
-.pol .cap{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:17px 'Mrs Saint Delafield',cursive;color:#6b0f1e;line-height:1}
-.pol .clip{position:absolute;left:50%;top:-15px;width:11px;height:27px;margin-left:-5.5px;border-radius:2px;background:linear-gradient(90deg,#8a6424,#ecd29a 45%,#b8862f 60%,#7a5518);box-shadow:0 2px 3px #0007;z-index:2}
-.pol .clip::after{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:1px;background:#5a3f0c99}
-@media(prefers-reduced-motion:reduce){.pol{transition:none}}
-
-/* ---------- back to cover + photo viewer ---------- */
-#back{position:fixed;left:calc(70px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));z-index:30;height:46px;padding:0 16px 0 10px;border-radius:23px;border:1px solid var(--gold);background:#3d0811cc;color:var(--gold2);cursor:pointer;display:flex;align-items:center;gap:8px;font:600 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .5s,visibility .5s,transform .5s}
-#back.show{opacity:1;visibility:visible;transform:none}
-#back svg{width:26px;height:26px}
-#lb{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#1c0307e6;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;cursor:zoom-out;padding:24px}
-#lb.on{opacity:1;visibility:visible}
-#lb .big{background:#fbf7ef;padding:12px 12px 46px;box-shadow:0 30px 70px #000c;transform:rotate(-2deg) scale(.9);transition:transform .45s cubic-bezier(.2,1.4,.4,1);position:relative;max-width:min(86vw,440px)}
-#lb.on .big{transform:rotate(-1.5deg) scale(1)}
-#lb img{display:block;width:100%;max-height:68vh;object-fit:cover}
-#lb .cap{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:30px 'Mrs Saint Delafield',cursive;color:#6b0f1e}
-#lb .x{position:absolute;top:-16px;right:-16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:#3d0811;color:var(--gold2);font:22px/1 Georgia,serif;cursor:pointer}
-
-/* ---------- cards ---------- */
-main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:48px 18px 70px}
-.card{position:relative;background:var(--ivory);color:var(--ink);color-scheme:light;padding:38px 24px;text-align:center;box-shadow:0 30px 70px #0009;margin-bottom:26px;outline:1px solid var(--gold);outline-offset:-10px}
-.card::before{content:"";position:absolute;inset:14px;border:1px solid #b8862f66;pointer-events:none}
-.dear{font-style:italic;font-size:26px;margin:0 0 14px;color:#8a6a24}
-.logosvg{display:block;width:170px;height:auto;margin:0 auto;color:var(--em)}
-#gate .logosvg{width:150px;color:var(--gold2);margin-bottom:22px;filter:drop-shadow(0 4px 12px #0008)}
-.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto;max-width:260px;color:#b0872f}
-.orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#b0872f)}
+/* ----- page 1: ribbon card ----- */
+#p1{background:radial-gradient(ellipse at 50% 30%,#4a0a16,#1c0307 90%)}
+.card{position:relative;width:min(94vw,460px);min-height:min(calc(100svh - 120px),760px);background:radial-gradient(ellipse at 70% 20%,#fbf5ea,#f3e7d4 60%,#eadac2);color:var(--ink);
+  box-shadow:0 30px 70px #000a;padding:44px 18px 30px calc(min(94vw,460px) * .31);text-align:center;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+  transform:translateY(40px) scale(.96);opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.in .card{transform:none;opacity:1}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid #b8862f;pointer-events:none}
+.card::after{content:"";position:absolute;inset:15px;border:1px solid #b8862f55;pointer-events:none}
+.ribbon{position:absolute;top:0;bottom:0;left:9%;width:30px;background:repeating-linear-gradient(180deg,#ffffff06 0 2px,transparent 2px 6px),linear-gradient(90deg,#3d0811,#8a1a2d 30%,#a83045 50%,#7a1426 70%,#3d0811);box-shadow:2px 0 6px #0005;z-index:1}
+.garland{position:absolute;top:0;left:0;width:34%;height:100%;z-index:2;overflow:visible;pointer-events:none}
+.card .dear{font:italic 500 22px 'Cormorant Garamond',serif;color:#8a6424;margin:0 0 10px}
+.card .caps{color:#5a0f1c;font-size:11.5px}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto;max-width:200px;color:var(--gold)}
+.orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,currentColor)}
 .orn::after{transform:scaleX(-1)}
-.sub{font-family:var(--sans);font-weight:500;letter-spacing:.26em;text-transform:uppercase;font-size:11px;line-height:1.9;margin:0}
-.script{font-family:'Great Vibes',cursive;font-size:84px;line-height:.95;margin:6px 0 0;color:var(--em)}
-.party{font-family:'Playfair Display',Georgia,serif;font-size:66px;letter-spacing:.03em;margin:-6px 0 4px;font-weight:400;line-height:1}
-.quote{font-style:italic;font-size:21px;margin:0;line-height:1.4}
-.pnote{font-style:italic;font-size:20px;line-height:1.45;margin:20px auto 0;max-width:34ch;padding:14px 10px 0;border-top:1px solid #b8862f55}
-.facts{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;border-top:1px solid #b8862f88}
-.facts div{padding:16px 6px 14px;font-size:15px;line-height:1.35;letter-spacing:.03em}
-.facts div:nth-child(odd){border-right:1px solid #b8862f88}
-.facts div:nth-child(n+3){border-top:1px solid #b8862f88}
-.facts svg{width:26px;height:26px;margin-bottom:6px;color:var(--em)}
-.facts span{font-weight:600}
-.facts b{display:block;font-family:var(--sans);letter-spacing:.16em;font-size:10.5px;color:#8a6424;text-transform:uppercase;margin-bottom:2px}
-.cal{display:inline-block;font-family:var(--sans);margin-top:18px;color:var(--em);font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px}
-#count{display:flex;justify-content:center;gap:8px;margin-top:22px}
-#count div{font-family:var(--sans);border:1px solid var(--gold);width:66px;padding:9px 0 7px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#8a6424}
-#count b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:26px;letter-spacing:0;color:var(--em);font-weight:600;line-height:1.1}
+.card .to{font:italic 500 20px 'Cormorant Garamond',serif;margin:0;color:#8a6424}
+.card .host{font:400 clamp(40px,11vw,58px)/1 var(--script);color:#7a5518;margin:2px 0 0}
+.card .xmas{font:400 clamp(46px,13vw,70px)/.95 var(--script);color:var(--ink);margin:0}
+.card .party{font:600 clamp(20px,5.6vw,26px) var(--sans);letter-spacing:.34em;margin:2px -.34em 0 0}
+.card .when{font:600 13px var(--sans);letter-spacing:.18em;color:#5a0f1c;margin:0;line-height:1.8}
+/* photo fan */
+.fan{position:relative;width:100%;height:clamp(150px,42vw,190px);margin:18px auto 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf{position:absolute;left:50%;top:6px;width:clamp(92px,25vw,116px);margin-left:calc(clamp(92px,25vw,116px) / -2);background:#fbf7ef;padding:5px 5px 20px;box-shadow:0 8px 16px #0005,0 1px 3px #0004;
+  transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .6s;opacity:0;transform:translateY(40px) scale(.7)}
+.pf img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.pf .cap{position:absolute;left:0;right:0;bottom:2px;font:15px 'Mrs Saint Delafield',cursive;color:#6b0f1e;text-align:center;line-height:1}
+.tapnote{font:italic 500 14px 'Cormorant Garamond',serif;color:#8a6424;margin:0;opacity:.8}
 
-/* ---------- form ---------- */
-h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:52px;margin:0 0 6px;color:var(--em);line-height:1.1}
-.by{font-style:italic;font-size:18px;margin:8px 0 0;color:#5b4a22}
-label{display:block;text-align:left;font-family:var(--sans);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;margin:20px 0 6px;color:#8a6424;font-weight:700}
-input[type=text],select,textarea{width:100%;font:inherit;padding:11px 2px;border:0;border-bottom:1px solid #b0872f;background:transparent;color:var(--ink);border-radius:0;outline:0;font-size:20px}
-select{cursor:pointer}
-input:focus,textarea:focus,select:focus{border-bottom:2px solid var(--em)}
-textarea{min-height:64px;resize:vertical}
-.choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.choice button{font:inherit;font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:13px 4px;line-height:1.3;border:1px solid var(--em);background:transparent;color:var(--em);cursor:pointer;transition:.25s}
-.choice button.on{background:var(--em);color:var(--gold2);box-shadow:inset 0 0 0 3px var(--em),inset 0 0 0 4px var(--gold)}
-.go{margin-top:26px;width:100%;font:inherit;font-family:var(--sans);border-radius:28px;font-weight:700;letter-spacing:.5em;padding:16px 0 16px .5em;border:1px solid var(--gold);background:var(--em);color:var(--gold2);cursor:pointer;font-size:15px;box-shadow:inset 0 0 0 3px var(--em),inset 0 0 0 4px #b8862f88;transition:.25s}
-.go:hover{background:#821628}
-.err{color:#8a1c1c;font-size:16px;min-height:20px;margin-top:10px;font-style:italic}
+/* ----- page 2: tree ----- */
+.tree{display:block;width:min(70vw,300px);height:auto;margin:0 auto -6px;overflow:visible}
+.tree .lt{animation:tw var(--t,2s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+.tree .gar{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.4s ease;transition-delay:calc(var(--d,0) * 1s)}
+.in .tree .gar{stroke-dashoffset:0}
+.tree .star{transform-origin:150px 34px;animation:starspin 14s linear infinite}
+@keyframes starspin{to{transform:rotate(360deg)}}
+.tree .orb{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes sway{50%{transform:rotate(8deg)}}
+#p2 .xmas{font:400 clamp(64px,18vw,88px)/.9 var(--script);margin:6px 0 0}
+#p2 .party{font:600 clamp(22px,6vw,28px) var(--sans);letter-spacing:.42em;margin:0 -.42em 10px 0}
+#p2 .host{font:400 clamp(44px,12vw,56px)/1 var(--script);margin:4px 0 0}
+#p2 .pof{font:500 12px var(--sans);letter-spacing:.3em;margin:8px 0 0;opacity:.8}
 
-/* ---------- thank you ---------- */
-#done{display:none}
-.preview{margin:18px auto 0;padding:14px 16px;text-align:left;white-space:pre-wrap;font-size:17px;line-height:1.45;background:#efe3c6;border-left:2px solid var(--gold)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-.wa,.cp{flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border:1px solid var(--em);text-decoration:none;letter-spacing:.18em;text-transform:uppercase;font:inherit;font-family:var(--sans);font-size:11.5px;font-weight:600;cursor:pointer}
-.wa{background:var(--em);color:var(--gold2)}
-.cp{background:transparent;color:var(--em)}
-.again{margin-top:16px;background:none;border:0;font:inherit;font-style:italic;font-size:17px;color:#8a6424;text-decoration:underline;cursor:pointer}
-.small{font-size:15px;font-style:italic;color:#5b4a22;min-height:1.3em;margin:12px 0 0}
+/* ----- details / menu ----- */
+.box{border:1px solid #e9c3ad59;border-radius:18px;padding:16px 14px 14px;margin:0 auto 14px;max-width:340px;background:#2a050c40;backdrop-filter:blur(2px)}
+.box h3{margin:0 0 8px;font:600 13px var(--sans);letter-spacing:.26em}
+.box p{margin:0;font-size:20px;line-height:1.45;color:#f3dccb}
+.box p+p{margin-top:2px}
+.box .sub{font-size:16px;font-style:italic;opacity:.8}
+#count{display:flex;justify-content:center;gap:7px;margin:18px auto 8px}
+#count div{border:1px solid #e9c3ad66;border-radius:10px;width:62px;padding:8px 0 6px;font:500 9.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#e9c3adcc}
+#count b{display:block;font:500 24px 'Cormorant Garamond',serif;letter-spacing:0;color:#f6dcc6}
+.link{display:inline-block;margin-top:6px;color:var(--rose);font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #e9c3ad88;padding-bottom:3px}
+.menu-sec{margin:0 auto 20px;max-width:340px}
+.menu-sec h3{margin:0 0 10px;font:600 14px var(--sans);letter-spacing:.34em}
+.menu-sec h3::after{content:"";display:block;width:60px;height:1px;margin:8px auto 0;background:linear-gradient(90deg,transparent,#e9c3ad,transparent)}
+.menu-sec p{margin:0;font-size:21px;line-height:1.55;color:#f3dccb}
 
-#mute{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:#3d0811cc;color:var(--gold2);cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+/* ----- rsvp / thanks ----- */
+.lede{font-size:21px;line-height:1.5;color:#f3dccb;margin:0 auto 22px;max-width:320px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:230px;padding:16px 28px;border-radius:40px;border:1px solid var(--gold2);background:linear-gradient(180deg,#8a1a2d,#5a0f1c);color:var(--gold2);font:600 13px var(--sans);letter-spacing:.3em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px #0007,inset 0 0 0 3px #5a0f1c,inset 0 0 0 4px #ecd29a66;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn[aria-disabled=true]{opacity:.55;cursor:default;transform:none}
+.by{font:italic 500 18px 'Cormorant Garamond',serif;color:#e9c3adcc;margin:16px 0 0}
+.pnote{font:italic 500 20px/1.45 'Cormorant Garamond',serif;color:#f3dccb;max-width:320px;margin:26px auto 0;padding-top:18px;border-top:1px solid #e9c3ad40}
+.sign{font:62px/1.1 'Mrs Saint Delafield',cursive;margin:14px 0 0}
+.again{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.ghost{background:none;border:1px solid #e9c3ad80;color:var(--rose);border-radius:30px;padding:11px 18px;font:600 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+
+/* ----- floating controls ----- */
+.fab{position:fixed;z-index:30;top:calc(14px + env(safe-area-inset-top,0px));height:44px;border-radius:22px;border:1px solid var(--gold);background:#3d0811cc;color:var(--gold2);cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+#mute{left:calc(14px + env(safe-area-inset-left,0px));width:44px}
 #mute svg{width:20px;height:20px}
-.sign{text-align:center;font-family:'Mrs Saint Delafield',cursive;font-size:62px;margin:0;line-height:1.2}
-@media(prefers-reduced-motion:reduce){.seal{animation:none}}
-@media(max-width:420px){.script{font-size:72px}.party{font-size:54px}.choice button{font-size:10px;letter-spacing:.06em}}
+#back{left:calc(66px + env(safe-area-inset-left,0px));padding:0 14px 0 8px;gap:7px;font:600 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+#back svg{width:24px;height:24px}
+body.opened #back{opacity:1;visibility:visible}
+#dots{position:fixed;right:calc(10px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:12px;opacity:0;visibility:hidden;transition:opacity .6s}
+body.opened #dots{opacity:1;visibility:visible}
+#dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid var(--gold2);background:transparent;cursor:pointer;transition:background .3s,transform .3s}
+#dots button.on{background:var(--gold2);transform:scale(1.25)}
+.cue{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;color:var(--gold2);font:500 9.5px var(--sans);letter-spacing:.3em;text-align:center;opacity:.75;animation:bob 2s ease-in-out infinite}
+.cue svg{display:block;margin:4px auto 0;width:16px;height:16px}
+@keyframes bob{50%{transform:translate(-50%,5px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a2236"/><stop offset=".45" stop-color="#7a1426"/><stop offset="1" stop-color="#3d0811"/></linearGradient>
+    <radialGradient id="velvetHi" cx="35%" cy="30%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="goldR" cx="35%" cy="30%"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#c9a24b"/><stop offset="1" stop-color="#6e4c12"/></radialGradient>
+    <radialGradient id="sealG" cx="35%" cy="30%"><stop offset="0" stop-color="#f4e3ab"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#7d5a17"/></radialGradient>
+    <linearGradient id="roseG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c08f73"/><stop offset=".45" stop-color="#f6dcc6"/><stop offset="1" stop-color="#b97f62"/></linearGradient>
+    <symbol id="bowHalf" viewBox="0 0 320 200">
+      <path d="M150 106C140 130 118 162 90 198L121 189 134 200C147 168 157 140 167 110Z" fill="url(#velvet)"/>
+      <path d="M150 106C140 130 118 162 90 198L100 195C125 160 142 132 156 108Z" fill="#000" opacity=".25"/>
+      <path d="M160 96C128 58 86 30 46 40 18 48 16 86 38 104 66 126 118 116 160 104Z" fill="url(#velvet)"/>
+      <path d="M160 96C128 58 86 30 46 40 18 48 16 86 38 104 66 126 118 116 160 104Z" fill="url(#velvetHi)"/>
+      <path d="M160 100C130 80 92 66 62 72 82 78 120 90 160 105Z" fill="#1c0307" opacity=".55"/>
+      <path d="M58 50C90 42 120 58 142 80 116 66 88 56 58 57Z" fill="#fff" opacity=".1"/>
+    </symbol>
+    <symbol id="bell" viewBox="0 0 30 32"><circle cx="15" cy="5" r="3" fill="none" stroke="#b8862f" stroke-width="1.5"/><circle cx="15" cy="18" r="12" fill="url(#goldR)"/><path d="M5 19.5Q15 24 25 19.5" fill="none" stroke="#5a3f0c" stroke-width="1.4"/><circle cx="15" cy="25" r="1.9" fill="#3a2504"/></symbol>
+    <symbol id="berry" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.4" fill="#a8122a"/><circle cx="3.6" cy="3.5" r="1.3" fill="#fff" opacity=".55"/></symbol>
+    <symbol id="leaf" viewBox="0 0 60 26"><path d="M2 13C8 6 12 9 16 3 18 9 24 6 30 2 32 8 38 6 44 3 45 9 51 9 58 13 51 17 45 17 44 23 38 20 32 18 30 24 24 20 18 17 16 23 12 17 8 20 2 13Z" fill="#1f4a2c"/><path d="M4 13H56" stroke="#3f7a52" stroke-width="1"/></symbol>
+    <symbol id="sprig" viewBox="0 0 40 100"><g id="sprigG"></g></symbol>
+    <symbol id="corner" viewBox="0 0 120 120"><g fill="none" stroke-linecap="round">
+      <g stroke="#000" stroke-opacity=".35" transform="translate(1 1)"><path d="M8 112C8 58 44 18 112 8"/><path d="M18 112C22 76 44 48 74 40 62 54 66 66 78 64 90 62 88 48 76 48"/><path d="M112 18C76 22 48 44 40 74 54 62 66 66 64 78 62 90 48 88 48 76"/><path d="M30 30C40 36 44 46 40 56M30 30C36 40 46 44 56 40"/></g>
+      <g stroke="url(#roseG)" stroke-opacity=".7" stroke-width="1.3"><path d="M8 112C8 58 44 18 112 8"/><path d="M18 112C22 76 44 48 74 40 62 54 66 66 78 64 90 62 88 48 76 48"/><path d="M112 18C76 22 48 44 40 74 54 62 66 66 64 78 62 90 48 88 48 76"/><path d="M30 30C40 36 44 46 40 56M30 30C36 40 46 44 56 40"/><circle cx="30" cy="30" r="3"/></g></g></symbol>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="bigglow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+</svg>
+
 <canvas id="fx"></canvas>
 
-<div id="gate">
-  <div class="frame"></div>
-  <div class="line" id="line" aria-hidden="true"><svg class="thread"><path id="threadPath" fill="none" stroke="#ecd29a" stroke-opacity=".75" stroke-width="1.2"/></svg></div>
-  <button class="seal" id="open" aria-label="Open invitation">
-    <svg viewBox="0 0 150 150" width="100%" height="100%" style="display:block" aria-hidden="true">
-      <defs><radialGradient id="g" cx="35%" cy="30%"><stop offset="0" stop-color="#f4e3ab"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#7d5a17"/></radialGradient></defs>
-      <path d="M139.0 75.0L141.0 78.5L142.3 82.1L142.6 85.7L141.8 89.2L139.9 92.4L137.2 95.2L134.1 97.7L131.1 100.0L128.5 102.2L126.5 104.8L125.3 107.7L124.6 111.1L124.2 114.8L123.6 118.8L122.5 122.5L120.7 125.7L118.1 128.2L114.8 129.7L111.0 130.4L107.0 130.4L103.1 130.2L99.6 130.1L96.3 130.6L93.5 131.8L90.7 133.7L88.0 136.2L85.1 138.9L82.0 141.3L78.6 142.9L75.0 143.5L71.4 142.9L68.0 141.3L64.9 138.9L62.0 136.2L59.3 133.7L56.5 131.8L53.7 130.6L50.4 130.1L46.9 130.2L43.0 130.4L39.0 130.4L35.2 129.7L31.9 128.2L29.3 125.7L27.5 122.5L26.4 118.8L25.8 114.8L25.4 111.1L24.7 107.7L23.5 104.8L21.5 102.2L18.9 100.0L15.9 97.7L12.8 95.2L10.1 92.4L8.2 89.2L7.4 85.7L7.7 82.1L9.0 78.5L11.0 75.0L13.1 71.8L15.0 68.7L16.2 65.7L16.6 62.6L16.3 59.3L15.5 55.7L14.6 51.8L14.1 47.9L14.4 44.1L15.7 40.8L18.0 38.0L21.1 35.8L24.7 34.3L28.5 33.1L32.0 32.0L35.0 30.6L37.5 28.7L39.5 26.2L41.3 23.0L43.0 19.6L45.0 16.2L47.5 13.2L50.5 11.1L53.9 10.1L57.6 10.1L61.4 11.0L65.1 12.5L68.6 14.0L71.9 15.1L75.0 15.5L78.1 15.1L81.4 14.0L84.9 12.5L88.6 11.0L92.4 10.1L96.1 10.1L99.5 11.1L102.5 13.2L105.0 16.2L107.0 19.6L108.7 23.0L110.5 26.2L112.5 28.7L115.0 30.6L118.0 32.0L121.5 33.1L125.3 34.3L128.9 35.8L132.0 38.0L134.3 40.8L135.6 44.1L135.9 47.9L135.4 51.8L134.5 55.7L133.7 59.3L133.4 62.6L133.8 65.7L135.0 68.7L136.9 71.8Z" fill="url(#g)"/>
+<!-- ================= ENVELOPE ================= -->
+<div id="env">
+  <div class="fw f-back"><div class="fl"></div></div>
+  <div class="fw f-left"><div class="fl"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0L51 50 0 100"/></svg></div>
+  <div class="fw f-right"><div class="fl"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0L49 50 100 100"/></svg></div>
+  <div class="fw f-bot"><div class="fl"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100L50 46 100 100"/></svg></div>
+  <div class="fw f-top"><div class="fl"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0L50 56 100 0"/></svg></div>
+  <div class="band"></div>
+  <svg class="bow" viewBox="0 0 320 200" aria-hidden="true">
+    <g class="bl"><use href="#bowHalf"/></g>
+    <g class="br"><use href="#bowHalf" transform="translate(320 0) scale(-1 1)"/></g>
+    <g class="knot"><ellipse cx="160" cy="100" rx="24" ry="26" fill="url(#velvet)"/><ellipse cx="160" cy="100" rx="24" ry="26" fill="url(#velvetHi)"/></g>
+  </svg>
+  <svg class="holly" viewBox="0 0 150 120" aria-hidden="true">
+    <use href="#sprig" x="40" y="10" width="34" height="86" transform="rotate(-55 57 53)"/>
+    <use href="#sprig" x="58" y="22" width="30" height="80" transform="rotate(-20 73 62)"/>
+    <use href="#leaf" x="40" y="30" width="56" height="24" transform="rotate(25 68 42)"/>
+    <use href="#leaf" x="52" y="44" width="52" height="22" transform="rotate(70 78 55)"/>
+    <use href="#berry" x="52" y="30" width="12" height="12"/><use href="#berry" x="62" y="26" width="11" height="11"/><use href="#berry" x="58" y="38" width="11" height="11"/>
+    <use href="#bell" x="70" y="62" width="26" height="28"/><use href="#bell" x="92" y="74" width="24" height="26"/>
+  </svg>
+  <button class="seal" id="open" aria-label="Break the seal to open the invitation">
+    <svg viewBox="0 0 150 150" aria-hidden="true"><g class="pulse">
+      <path id="sealShape" fill="url(#sealG)"/>
       <circle cx="75" cy="75" r="55" fill="none" stroke="#6b4c10" stroke-opacity=".55" stroke-width="2"/>
       <circle cx="75" cy="75" r="51" fill="none" stroke="#fff3c4" stroke-opacity=".45" stroke-width="1"/>
       <svg x="22.7" y="41.8" width="106" height="68.4" viewBox="0 0 220 142" style="color:#fff3c4" opacity=".5">
@@ -142,175 +245,236 @@ textarea{min-height:64px;resize:vertical}
       <path d="M180 86c-6-5-11-8.5-11-13.5a5.5 5.5 0 0 1 11-2a5.5 5.5 0 0 1 11 2c0 5-5 8.5-11 13.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
       <text x="104" y="136" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="58" fill="currentColor">POF</text>
     </svg>
-    </svg>
+    </g></svg>
   </button>
-  <p id="gdear" hidden></p>
-  <p class="inv gold">You are cordially invited<br>to Fikayo&rsquo;s Christmas Party</p>
-  <p class="hint">Touch the seal to open</p>
-  <p class="hint s">Best enjoyed with sound</p>
+  <div class="env-top"><p class="dear" id="envDear" hidden></p><p class="who">Fikayo&rsquo;s<b class="gd">Christmas Party</b></p></div>
+  <div class="env-hint"><p>Touch the seal to open</p><p>Best enjoyed with sound</p></div>
 </div>
 
-<main>
-  <section class="card">
-    <p class="dear" id="dear" hidden></p>
-    <svg class="logosvg" viewBox="0 0 220 142" role="img" aria-label="House of POF">
-      <path d="M36 64L110 18 184 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
-      <path d="M146 40V23h11v24" fill="none" stroke="currentColor" stroke-width="4.5"/>
-      <text x="98" y="90" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="18" letter-spacing="1" fill="currentColor">HOUSE OF</text>
-      <path d="M153 83h13" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M180 86c-6-5-11-8.5-11-13.5a5.5 5.5 0 0 1 11-2a5.5 5.5 0 0 1 11 2c0 5-5 8.5-11 13.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-      <text x="104" y="136" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="58" fill="currentColor">POF</text>
-    </svg>
-    <div class="orn"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14 5.4 8.6 0 7l5.4-1.6z" fill="currentColor"/></svg></div>
-    <p class="sub">invites you to our</p>
-    <p class="script">Christmas</p>
-    <p class="party gold">PARTY</p>
-    <div class="orn"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14 5.4 8.6 0 7l5.4-1.6z" fill="currentColor"/></svg></div>
-    <p class="sub">A little Christmas get-together<br>for family and friends</p>
-    <p class="quote" style="margin-top:20px">Let&rsquo;s celebrate the season of joy,<br>love and togetherness.</p>
-    <p class="pnote" id="pnote" hidden></p>
-    <div class="facts">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>When</b><span id="f-date"></span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><b>Time</b><span id="f-time"></span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Where</b><span id="f-place"></span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 6.5a2 2 0 1 1 3 1.7c-.6.4-1 .9-1 1.6V11M12 11l-9 7.5h18z"/></svg><b>Dress code</b><span id="f-dress"></span></div>
+<main id="story">
+  <!-- 1 · The card -->
+  <section class="page" id="p1" aria-label="Invitation">
+    <div class="card">
+      <div class="ribbon"></div>
+      <svg class="garland" id="garland" aria-hidden="true"></svg>
+      <p class="dear rv" id="dear" style="--d:.5" hidden></p>
+      <p class="caps rv" style="--d:.6">You are cordially invited</p>
+      <div class="orn rv" style="--d:.8">&#10022;</div>
+      <p class="to rv" style="--d:1">to</p>
+      <p class="host rv" style="--d:1.2">Fikayo&rsquo;s</p>
+      <p class="xmas rv" style="--d:1.5">Christmas</p>
+      <p class="party gd rv" style="--d:1.8">PARTY</p>
+      <div class="orn rv" style="--d:2.1">&#10022;</div>
+      <p class="when rv" style="--d:2.3"><span id="c-date"></span><br><span id="c-time"></span></p>
+      <div class="fan" id="fan" role="button" tabindex="0" aria-label="Photos. Tap to see the next one"></div>
+      <p class="tapnote rv" style="--d:3.6">tap the photos</p>
     </div>
-    <a class="cal" id="cal" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
-    <div id="count" aria-label="Countdown"></div>
+    <div class="cue" id="cue">SCROLL<svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
   </section>
 
-  <section class="card" id="formcard">
-    <h2>RSVP</h2>
-    <p class="sub">Kindly reply to let us know</p>
-    <p class="by" id="by"></p>
-    <label for="name">Your name</label>
-    <input type="text" id="name" maxlength="60" autocomplete="name">
-    <label>Will you be joining us?</label>
-    <div class="choice">
-      <button type="button" data-v="yes">Joyfully accept</button>
-      <button type="button" data-v="maybe">Hoping to make it</button>
-      <button type="button" data-v="no">Regretfully decline</button>
+  <!-- 2 · Tree -->
+  <section class="page emb" id="p2" aria-label="Please join us">
+    <div class="frame"></div>
+    <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+    <div class="inner">
+      <svg class="tree rv" id="tree" viewBox="0 0 300 380" aria-hidden="true"></svg>
+      <p class="caps rg rv" style="--d:.6">Please join us for a</p>
+      <p class="xmas rg rv" style="--d:.9">Christmas</p>
+      <p class="party rg rv" style="--d:1.2">PARTY</p>
+      <p class="caps rg rv" style="--d:1.5;font-size:10.5px">Hosted by</p>
+      <p class="host rg rv" style="--d:1.8">Fikayo</p>
+      <p class="pof rg rv" style="--d:2.1">HOUSE OF POF</p>
     </div>
-    <div id="guestwrap">
-      <label for="plus">Coming with</label>
-      <select id="plus"><option value="0">Just me</option><option value="1">+1 guest</option><option value="2">+2 guests</option><option value="3">+3 guests</option></select>
-    </div>
-    <label for="msg">A note for the hosts (optional)</label>
-    <textarea id="msg" maxlength="300" placeholder="Food preferences, arriving late…"></textarea>
-    <div class="err" id="err" role="alert"></div>
-    <button class="go" id="send">RSVP</button>
   </section>
 
-  <section class="card" id="done">
-    <h2 id="doneT">Thank you</h2>
-    <div class="orn"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14 5.4 8.6 0 7l5.4-1.6z" fill="currentColor"/></svg></div>
-    <p id="doneP" class="quote"></p>
-    <div class="preview" id="preview"></div>
-    <div class="acts" id="acts">
-      <a class="wa" id="wa" target="_blank" rel="noopener" href="#">Send on WhatsApp</a>
-      <button type="button" class="cp" id="copy">Copy my reply</button>
+  <!-- 3 · Details -->
+  <section class="page emb" id="p3" aria-label="The details">
+    <div class="frame"></div>
+    <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+    <div class="inner">
+      <h2 class="ttl rg rv"><small>The</small><span>Details</span></h2>
+      <div class="box rv" style="--d:.4"><h3 class="rg">Time &amp; Date</h3><p id="d-date"></p><p id="d-time"></p></div>
+      <div class="box rv" style="--d:.7"><h3 class="rg">Location</h3><p id="d-place"></p><p class="sub" id="d-place2"></p></div>
+      <div class="box rv" style="--d:1"><h3 class="rg">Dress Code</h3><p id="d-dress"></p></div>
+      <div id="count" class="rv" style="--d:1.3" aria-label="Countdown"></div>
+      <a class="link rv" style="--d:1.5" id="cal" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
     </div>
-    <p class="small" id="cpmsg" aria-live="polite"></p>
-    <button type="button" class="again" id="again">Change my reply</button>
   </section>
 
-  <p class="sign gold">See you there!</p>
+  <!-- 4 · Menu -->
+  <section class="page emb" id="p4" aria-label="The menu">
+    <div class="frame"></div>
+    <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+    <div class="inner" id="menu">
+      <h2 class="ttl rg rv"><small>The</small><span>Menu</span></h2>
+    </div>
+  </section>
+
+  <!-- 5 · RSVP -->
+  <section class="page emb" id="p5" aria-label="RSVP">
+    <div class="frame"></div>
+    <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+    <div class="inner">
+      <h2 class="ttl rg rv"><small>See</small><span>You There</span></h2>
+      <p class="lede rv" style="--d:.4">Your presence means everything to us. Kindly let us know if you&rsquo;ll be joining the celebration.</p>
+      <a class="btn rv" style="--d:.7" id="rsvp" href="#" target="_blank" rel="noopener">RSVP here</a>
+      <p class="by rv" style="--d:.9" id="by"></p>
+      <p class="pnote rv" style="--d:1.1" id="pnote" hidden></p>
+    </div>
+  </section>
+
+  <!-- 6 · Thank you -->
+  <section class="page emb" id="p6" aria-label="Thank you">
+    <div class="frame"></div>
+    <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+    <div class="inner">
+      <h2 class="ttl rg rv"><small>&nbsp;</small><span>Thank You</span></h2>
+      <p class="lede rv" style="--d:.4">Thank you for being part of this magical season. Your presence fills our home with warmth, laughter and the true spirit of Christmas. Let&rsquo;s make beautiful memories together.</p>
+      <p class="caps rg rv" style="--d:.8;font-size:10.5px">With love,</p>
+      <p class="sign rg rv" style="--d:1">Fikayo</p>
+      <div class="again rv" style="--d:1.3"><button class="ghost" id="toCover">Back to the envelope</button><button class="ghost" id="toTop">Watch from the start</button></div>
+    </div>
+  </section>
 </main>
 
-<button id="mute" aria-label="Toggle sound"></button>
-<button id="back" aria-label="Back to the cover"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#b8862f"/><circle cx="13" cy="13" r="8" fill="none" stroke="#3a2504" stroke-width=".8"/><path d="M8 13.5l5-3.6 5 3.6M10 12.5v3.5h6v-3.5" fill="none" stroke="#3a2504" stroke-width="1.1"/></svg>Cover</button>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Photo"><div class="big"><img alt=""><div class="cap"></div><button class="x" aria-label="Close photo">&times;</button></div></div>
+<button class="fab" id="mute" aria-label="Turn sound off"></button>
+<button class="fab" id="back" aria-label="Back to the envelope"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#b8862f"/><circle cx="13" cy="13" r="8" fill="none" stroke="#3a2504" stroke-width=".8"/><path d="M8 13.5l5-3.6 5 3.6M10 12.5v3.5h6v-3.5" fill="none" stroke="#3a2504" stroke-width="1.1"/></svg>Envelope</button>
+<nav id="dots" aria-label="Pages"></nav>
 
 <script>
-// ===== Party details: edit these =====
+// ===================== EDIT THESE =====================
 var PARTY={
-  host:"House of POF",
-  whatsapp:"",                       // host's WhatsApp number, digits only, e.g. 2348012345678 (blank = guest picks the chat)
+  host:"Fikayo",
   date:"Friday, 25 December 2026",
-  shortDate:"Fri, 25 Dec",
   time:"12:00 pm",
-  place:"Address to be shared",
+  place:"House of POF",
+  place2:"Address to be shared",
   dress:"Festive red, green, gold or white",
   rsvpBy:"Monday, 21 December",
-  calDay:"20261225",                 // all-day calendar entry while the time is not set
-  start:"20261225T110000Z", end:"20261225T170000Z"  // calendar entry in UTC: 12 pm to 6 pm Lagos time
+  rsvpForm:"",                       // paste your Google Form link here, e.g. https://forms.gle/xxxx
+  start:"20261225T110000Z", end:"20261225T170000Z"   // calendar entry in UTC: 12 pm to 6 pm Lagos time
 };
-// ===== Guests: personal link is the page link + #key, e.g. …#ada =====
-var GUESTS={
-  ada:{name:"Ada",note:"Christmas isn't complete without your laugh. Please come hungry, there'll be jollof!"},
-  tunde:{name:"Tunde",note:"You're in charge of the playlist, no pressure. Can't wait to see you."},
-  chioma:{name:"Chioma",note:"It's been too long! Let's close out the year together."}
-};
-
-// ===== Photos for the hanging polaroids on the opener: add files to the photos folder =====
+var MENU=[
+  ["Mains",["Fried rice and coleslaw","Egusi soup and poundo"]],
+  ["Desserts",["Banana bread"]],
+  ["Drinks",["Yoghurt","Juice"]]
+];
+// Photos in the card's fan (files in the photos folder)
 var PHOTOS=[
   {src:"photos/1.jpg"},
   {src:"photos/2.jpg"},
-  {src:"photos/3.jpg"},
-  // add more like: {src:"photos/3.jpg", caption:"Christmas 2025"},
+  {src:"photos/3.jpg"}
+  // add more like: ,{src:"photos/4.jpg", caption:"Christmas 2025"}
 ];
+// Personal links: the page link + #key, e.g. …#ada
+var GUESTS={
+  ada:{name:"Ada",note:"Christmas isn't complete without your laugh. Please come hungry!"},
+  tunde:{name:"Tunde",note:"You're in charge of the playlist, no pressure. Can't wait to see you."},
+  chioma:{name:"Chioma",note:"It's been too long! Let's close out the year together."}
+};
+// ======================================================
 
 var $=function(i){return document.getElementById(i)};
 var KEY=((location.hash||'').slice(1)||new URLSearchParams(location.search).get('g')||'').toLowerCase();
 var GUEST=GUESTS[KEY]||null;
 addEventListener('hashchange',function(){location.reload()});
-
+var REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>';
 var ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 $('mute').innerHTML=ICON_ON;
+function rnd(a,b){return a+Math.random()*(b-a)}
+var SVGNS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){var e=document.createElementNS(SVGNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
 
-// ---------- details + personal touch ----------
-$('f-date').textContent=PARTY.date;$('f-time').textContent=PARTY.time;$('f-place').textContent=PARTY.place;$('f-dress').textContent=PARTY.dress;
-$('by').textContent='by '+PARTY.rsvpBy;
-$('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(PARTY.host+' Christmas Party')+
-  '&dates='+(PARTY.start&&PARTY.end?PARTY.start+'/'+PARTY.end:PARTY.calDay+'/'+(+PARTY.calDay+1))+
-  (PARTY.place.indexOf('to be shared')<0?'&location='+encodeURIComponent(PARTY.place):'');
-if(GUEST){
-  $('gdear').textContent='Dear '+GUEST.name+',';$('gdear').hidden=false;
-  $('dear').textContent='Dear '+GUEST.name+',';$('dear').hidden=false;
-  $('pnote').textContent=GUEST.note;$('pnote').hidden=false;
-  $('name').value=GUEST.name;document.title='Christmas invite for '+GUEST.name;
-}
+// ---------- embossed damask texture ----------
+(function(){var motif='<path d="M70 18C58 40 58 56 70 72 82 56 82 40 70 18Z"/><path d="M70 72C48 72 38 56 46 46 52 38 64 44 60 52"/><path d="M70 72C92 72 102 56 94 46 88 38 76 44 80 52"/><path d="M70 72C61 88 58 102 70 122 82 102 79 88 70 72Z"/><path d="M38 92C26 80 16 96 28 102 36 106 44 98 38 92Z"/><path d="M102 92C114 80 124 96 112 102 104 106 96 98 102 92Z"/><path d="M0 0C12 4 14 14 8 20M140 0C128 4 126 14 132 20M0 140C12 136 14 126 8 120M140 140C128 136 126 126 132 120"/><circle cx="70" cy="72" r="3"/>';
+var svg='<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140"><g fill="none" stroke-width="1.3"><g stroke="#000" stroke-opacity=".28" transform="translate(1.2 1.2)">'+motif+'</g><g stroke="#fff" stroke-opacity=".07">'+motif+'</g></g></svg>';
+document.documentElement.style.setProperty('--damask','url("data:image/svg+xml;utf8,'+encodeURIComponent(svg)+'")')})();
 
-// ---------- hanging polaroid slideshow on the opener ----------
-(function(){var line=$('line'),path=$('threadPath'),gate=$('gate');
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var items=[],W,H,y0=18,sag,pw,gap,speed=16,next=0,last=performance.now(),off=0;
-function pick(){if(!PHOTOS.length){var k=next++%6;return{empty:true,label:'Photo '+(k+1)}}return PHOTOS[next++%PHOTOS.length]}
-function fill(el){var p=pick();el.innerHTML='<div class="clip"></div><div class="ph">'+(p.empty?'<div class="ph-empty"></div>':'<img alt="">')+'<div class="cap"></div></div>';
-if(p.empty)el.querySelector('.ph-empty').textContent=p.label;else el.querySelector('img').src=p.src;
-el.querySelector('.cap').textContent=p.caption||''}
-function make(){var el=document.createElement('div');el.className='pol';fill(el);line.appendChild(el);return{el:el,sw:Math.random()*6.28,amp:2.5+Math.random()*3,tilt:(Math.random()-.5)*7}}
-function layout(){W=line.clientWidth;H=line.clientHeight;pw=Math.round(Math.min(112,Math.max(82,W*.22)));line.style.setProperty('--pw',pw+'px');
-gap=pw*1.38;sag=Math.min(44,H*.19);
-path.setAttribute('d','M-20 '+(y0-2)+' Q '+W/2+' '+(y0+2*sag)+' '+(W+20)+' '+(y0-2));
-var need=Math.ceil(W/gap)+2;while(items.length<need)items.push(make())}
-function yAt(x){var u=x/W;return y0+4*sag*u*(1-u)}
-var running=false;function frame(now){if(gate.classList.contains('gone')&&now-gate._goneAt>1500){running=false;return}running=true;
-var dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)off+=speed*dt;var span=items.length*gap;
-items.forEach(function(it,i){var x=((i*gap+off)%span)-gap;if(it.px!==undefined&&x<it.px-span/2)fill(it.el);it.px=x;
-var cx=x+pw/2,ang=Math.atan(4*sag/W*(1-2*cx/W))*57.3*.6,sway=reduce?0:Math.sin(now/950+it.sw)*it.amp;
-it.el.style.transform='translate('+x.toFixed(1)+'px,'+(yAt(cx)+5).toFixed(1)+'px) rotate('+(ang+it.tilt+sway).toFixed(2)+'deg)'});
-requestAnimationFrame(frame)}
-layout();addEventListener('resize',layout);requestAnimationFrame(frame);
-window.restartPolaroids=function(){last=performance.now();if(!running){running=true;requestAnimationFrame(frame)}};
-line.addEventListener('click',function(e){var pol=e.target.closest('.pol');if(!pol)return;var img=pol.querySelector('img');if(!img)return;
-var lb=$('lb');lb.querySelector('img').src=img.src;lb.querySelector('.cap').textContent=pol.querySelector('.cap').textContent;lb.classList.add('on');lb.querySelector('.x').focus()})})();
-$('lb').onclick=function(){this.classList.remove('on')};
-addEventListener('keydown',function(e){if(e.key==='Escape')$('lb').classList.remove('on')});
+// ---------- seal edge + pine sprig ----------
+(function(){var pts=[];for(var i=0;i<120;i++){var t=2*Math.PI*i/120,r=64+4.5*Math.sin(9*t);pts.push((75+r*Math.cos(t)).toFixed(1)+' '+(75+r*Math.sin(t)).toFixed(1))}
+$('sealShape').setAttribute('d','M'+pts.join('L')+'Z');
+var g=document.getElementById('sprigG'),d1='',d2='';
+for(var y=4;y<98;y+=3.2){var w=12*(1-y/130);d1+='M20 '+y+'l'+(-w).toFixed(1)+' '+(-6-rnd(0,3)).toFixed(1);d2+='M20 '+(y+1.5)+'l'+w.toFixed(1)+' '+(-6-rnd(0,3)).toFixed(1)}
+el('path',{d:'M20 100V2',stroke:'#3b2a14','stroke-width':1.4},g);el('path',{d:d1,stroke:'#2e5e3a','stroke-width':1.3,'stroke-linecap':'round'},g);el('path',{d:d2,stroke:'#1f4a2c','stroke-width':1.3,'stroke-linecap':'round'},g)})();
 
-// ---------- falling snow + drifting gold dust ----------
+// ---------- card garland: ribbon bow, pine, berries, bells ----------
+function buildGarland(){var s=$('garland'),card=s.parentNode,W=card.clientWidth,H=card.clientHeight;s.setAttribute('viewBox','0 0 '+(W*.34)+' '+H);s.innerHTML='';
+var cx=W*.09+15,top=H*.1;
+for(var y=top+40;y<H*.72;y+=26){var a=(Math.random()<.5?-1:1)*rnd(25,55);el('use',{href:'#sprig',x:cx-17,y:y-60,width:34,height:84,transform:'rotate('+a.toFixed(0)+' '+cx+' '+y+')'},s)}
+for(var i=0;i<9;i++){var by=rnd(top+60,H*.68);el('use',{href:'#berry',x:cx+rnd(-20,14),y:by,width:9,height:9},s)}
+el('use',{href:'#leaf',x:cx-6,y:top+50,width:46,height:20,transform:'rotate(35 '+(cx+17)+' '+(top+60)+')'},s);
+el('use',{href:'#leaf',x:cx-40,y:top+64,width:42,height:18,transform:'rotate(-30 '+(cx-19)+' '+(top+73)+')'},s);
+var bw=Math.min(150,W*.36),bh=bw*200/320;
+el('use',{href:'#bowHalf',x:cx-bw/2,y:top-bh/2,width:bw,height:bh},s);
+var g=el('g',{transform:'translate('+(cx*2)+' 0) scale(-1 1)'},s);el('use',{href:'#bowHalf',x:cx-bw/2,y:top-bh/2,width:bw,height:bh},g);
+el('ellipse',{cx:cx,cy:top,rx:bw*.075,ry:bw*.08,fill:'url(#velvet)'},s);
+[[-12,40],[8,58],[-4,80]].forEach(function(b,i){var bx=cx+b[0],byy=top+b[1];el('path',{d:'M'+cx+' '+(top+6)+'L'+bx+' '+byy,stroke:'#8a6424','stroke-width':1},s);
+el('use',{href:'#bell',x:bx-11,y:byy-3,width:22,height:24,class:'orb',style:'--dl:'+(i*.6)+'s'},s)})}
+
+// ---------- the tree ----------
+(function(){var s=$('tree');
+var hg=el('radialGradient',{id:'halo'},s);el('stop',{offset:0,'stop-color':'#ffcf8a','stop-opacity':.28},hg);el('stop',{offset:.55,'stop-color':'#ffb07a','stop-opacity':.08},hg);el('stop',{offset:1,'stop-color':'#ffb07a','stop-opacity':0},hg);
+el('ellipse',{cx:150,cy:200,rx:170,ry:200,fill:'url(#halo)'},s);
+var g0=el('linearGradient',{id:'treeG',x1:0,y1:0,x2:1,y2:0},s);[['0','#0f2a1b'],['.5','#1f4a2c'],['1','#0c2216']].forEach(function(o){el('stop',{offset:o[0],'stop-color':o[1]},g0)});
+function tier(ax,ay,by,hw){var d='M'+ax+' '+ay+'L'+(ax-hw)+' '+by;var n=6,step=2*hw/n;for(var i=0;i<n;i++){var x0=ax-hw+i*step;d+='Q'+(x0+step/2)+' '+(by+9)+' '+(x0+step)+' '+by}return d+'Z'}
+el('rect',{x:139,y:330,width:22,height:30,fill:'#3a2010',rx:2},s);
+[[150,40,150,62],[150,86,248,102],[150,140,338,136]].forEach(function(t){el('path',{d:tier(t[0],t[1],t[2],t[3]),fill:'url(#treeG)'},s)});
+var gars=[['M108 120Q150 150 194 116',0],['M82 196Q150 236 220 190',.4],['M60 270Q150 318 244 262',.8],['M44 322Q150 352 258 316',1.2]];
+gars.forEach(function(gz){var p=el('path',{d:gz[0],fill:'none',stroke:'url(#roseG)','stroke-width':3.2,'stroke-linecap':'round',class:'gar',style:'--d:'+gz[1]},s);var L=p.getTotalLength?p.getTotalLength():300;p.style.setProperty('--len',L)});
+var cols=['#fff4d6','#ffd98a','#f3b6a0','#ffe9c4','#fff'],lg=el('g',{filter:'url(#glow)'},s);
+for(var i=0;i<95;i++){var y=rnd(52,334),hw=(y-36)/300*136*.9,x=150+rnd(-hw,hw);el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:rnd(1.3,2.8).toFixed(1),fill:cols[i%5],class:'lt',style:'--t:'+rnd(1.4,3.2).toFixed(2)+'s;--dl:'+rnd(0,3).toFixed(2)+'s'},lg)}
+var oc=['#b3122b','#e0b866','#f3d9c4','#8a1a2d'];
+for(i=0;i<16;i++){y=rnd(70,320);hw=(y-36)/300*136*.8;x=150+rnd(-hw,hw);var o=el('g',{class:'orb',style:'--dl:'+rnd(0,3).toFixed(2)+'s'},s);
+el('circle',{cx:x,cy:y,r:rnd(4.5,7),fill:oc[i%4]},o);el('circle',{cx:x-1.8,cy:y-2,r:1.6,fill:'#fff',opacity:.6},o)}
+var st=el('g',{class:'star'},s),sp='';for(i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,r=i%2?9:22;sp+=(i?'L':'M')+(150+r*Math.cos(a)).toFixed(1)+' '+(34+r*Math.sin(a)).toFixed(1)}
+el('circle',{cx:150,cy:34,r:22,fill:'#ffd98a',opacity:.45,filter:'url(#bigglow)'},s);
+el('path',{d:sp+'Z',fill:'url(#goldR)',stroke:'#fff1c2','stroke-width':.8,filter:'url(#glow)'},st)})();
+
+// ---------- fill in the details ----------
+$('c-date').textContent=PARTY.date.toUpperCase();$('c-time').textContent=PARTY.time.toUpperCase();
+$('d-date').textContent=PARTY.date;$('d-time').textContent=PARTY.time;$('d-place').textContent=PARTY.place;$('d-place2').textContent=PARTY.place2;$('d-dress').textContent=PARTY.dress;
+$('by').textContent='Kindly reply by '+PARTY.rsvpBy;
+$('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(PARTY.host+"'s Christmas Party")+'&dates='+PARTY.start+'/'+PARTY.end+'&details='+encodeURIComponent('Hosted by '+PARTY.host+' · House of POF');
+if(PARTY.rsvpForm){$('rsvp').href=PARTY.rsvpForm}else{$('rsvp').textContent='RSVP form coming soon';$('rsvp').setAttribute('aria-disabled','true');$('rsvp').removeAttribute('href');$('rsvp').onclick=function(e){e.preventDefault()}}
+(function(){var m=$('menu');MENU.forEach(function(sec,i){var d=document.createElement('div');d.className='menu-sec rv';d.style.setProperty('--d',.4+i*.35);
+var h=document.createElement('h3');h.className='rg';h.textContent=sec[0].toUpperCase();d.appendChild(h);sec[1].forEach(function(it){var p=document.createElement('p');p.textContent=it;d.appendChild(p)});m.appendChild(d)})})();
+if(GUEST){[['envDear','Dear '+GUEST.name+','],['dear','Dear '+GUEST.name+',']].forEach(function(x){$(x[0]).textContent=x[1];$(x[0]).hidden=false});
+$('pnote').textContent=GUEST.note;$('pnote').hidden=false;document.title='Christmas invite for '+GUEST.name}
+
+// ---------- countdown to 12 pm Lagos time ----------
+(function(){var T=Date.UTC(2026,11,25,11,0,0),c=$('count');
+function u(){var d=T-Date.now();if(d<=0){c.innerHTML='<b style="font:400 40px var(--script)" class="rg">Merry Christmas!</b>';return}
+var h='';[['days',864e5],['hours',36e5],['min',6e4],['sec',1e3]].forEach(function(a){var n=Math.floor(d/a[1]);d-=n*a[1];h+='<div><b>'+n+'</b>'+a[0]+'</div>'});c.innerHTML=h}u();setInterval(u,1000)})();
+
+// ---------- photo fan: tap to shuffle ----------
+var Fan=(function(){var f=$('fan'),cards=[],busy=false,LAY=[[-46,14,-12],[0,0,3],[46,16,13]];
+PHOTOS.forEach(function(p){var d=document.createElement('div');d.className='pf';d.innerHTML='<img alt="Photo"><div class="cap"></div>';d.querySelector('img').src=p.src;d.querySelector('.cap').textContent=p.caption||'';f.appendChild(d);cards.push(d)});
+function lay(){var n=cards.length;cards.forEach(function(c,i){var k=n-1-i,L=LAY[Math.min(k,2)]||LAY[2];if(n<3&&k===0)L=[0,0,2];
+c.style.zIndex=10+i;c.style.opacity=k>2?0:1;c.style.transform='translate('+L[0]+'px,'+L[1]+'px) rotate('+L[2]+'deg)'})}
+function show(){cards.forEach(function(c,i){c.style.transitionDelay=(2.6+i*.25)+'s'});lay();setTimeout(function(){cards.forEach(function(c){c.style.transitionDelay='0s'})},4200)}
+function hide(){cards.forEach(function(c){c.style.transitionDelay='0s';c.style.opacity=0;c.style.transform='translateY(40px) scale(.7)'})}
+function next(){if(busy||cards.length<2)return;busy=true;var top=cards[cards.length-1];top.style.transform='translate(140%,-30px) rotate(28deg)';
+setTimeout(function(){cards.pop();cards.unshift(top);lay();setTimeout(function(){busy=false},450)},380)}
+f.addEventListener('click',next);f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
+return{show:show,hide:hide}})();
+
+// ---------- falling snow + gold dust ----------
 (function(){var cv=$('fx'),x=cv.getContext('2d'),W,H,sn=[],gd=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
-var n=innerWidth<600?45:90;
-for(var i=0;i<n;i++)sn.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.6,s:Math.random()*.6+.25,d:Math.random()*6});
-for(i=0;i<(innerWidth<600?22:40);i++)gd.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.8,s:Math.random()*.25+.08,p:Math.random()*6});
-var t=0;(function f(){t+=.012;x.clearRect(0,0,W,H);
-x.fillStyle='rgba(255,255,255,.7)';
+for(var i=0;i<(innerWidth<600?40:80);i++)sn.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.5,s:Math.random()*.55+.2,d:Math.random()*6});
+for(i=0;i<(innerWidth<600?18:34);i++)gd.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.7,s:Math.random()*.22+.06,p:Math.random()*6});
+var t=0;(function f(){t+=.012;x.clearRect(0,0,W,H);if(!REDUCE){x.fillStyle='rgba(255,255,255,.6)';
 sn.forEach(function(p){p.y+=p.s;p.x+=Math.sin(t+p.d)*.35;if(p.y>H+4){p.y=-4;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});
-gd.forEach(function(p){p.y-=p.s;p.x+=Math.sin(t*.7+p.p)*.25;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}
-var a=.25+.55*Math.abs(Math.sin(t*1.6+p.p));x.fillStyle='rgba(236,205,120,'+a+')';x.shadowColor='#ecd9a0';x.shadowBlur=8;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();x.shadowBlur=0});
-requestAnimationFrame(f)})();})();
+gd.forEach(function(p){p.y-=p.s;p.x+=Math.sin(t*.7+p.p)*.25;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}var a=.2+.5*Math.abs(Math.sin(t*1.6+p.p));x.fillStyle='rgba(236,205,120,'+a+')';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()})}
+requestAnimationFrame(f)})()})();
+
+// ---------- gold foil burst ----------
+function burst(cx,cy,n){if(REDUCE)return;var cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:40';
+cv.width=innerWidth;cv.height=innerHeight;document.body.appendChild(cv);var x=cv.getContext('2d'),cols=['#c9a24b','#ecd9a0','#f7f0e1','#e3c874','#8e1a2e'];
+var p=[];for(var i=0;i<n;i++){var a=Math.random()*6.28,v=Math.random()*8+2;p.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,c:cols[i%5],w:Math.random()*4+2,h:Math.random()*8+4,r:Math.random()*6})}
+var f=0;(function loop(){x.clearRect(0,0,cv.width,cv.height);p.forEach(function(q){q.vy+=.18;q.vx*=.99;q.x+=q.vx;q.y+=q.vy;q.r+=.15;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;x.globalAlpha=Math.max(0,1-f/130);x.fillRect(0,0,q.w,q.h*Math.abs(Math.cos(q.r*1.3))+1);x.restore()});
+if(++f<130)requestAnimationFrame(loop);else cv.remove()})()}
 
 // ---------- music: upbeat "Joy to the World" (public-domain carol) on bells, with bass, shaker and claps ----------
 var Au={ctx:null,on:true,started:false,next:0};
@@ -357,62 +521,30 @@ Au.master.gain.cancelScheduledValues(0);Au.master.gain.setTargetAtTime(Au.on?.9:
 $('mute').onclick=function(){if(!Au.started){Au.on=true;startSound();$('mute').innerHTML=ICON_ON;return}
 Au.on=!Au.on;this.innerHTML=Au.on?ICON_ON:ICON_OFF;Au.master.gain.setTargetAtTime(Au.on?.9:0,Au.ctx.currentTime,.4)};
 
-// ---------- gate ----------
-function openInvite(push){startSound();$('gate').classList.add('gone');$('gate')._goneAt=performance.now();$('back').classList.add('show');
+// ---------- pages: reveal on scroll + dots ----------
+var pages=[].slice.call(document.querySelectorAll('.page')),opened=false;
+(function(){var nav=$('dots');pages.forEach(function(p,i){var b=document.createElement('button');b.setAttribute('aria-label',p.getAttribute('aria-label'));b.onclick=function(){p.scrollIntoView({behavior:'smooth'})};nav.appendChild(b)})})();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!opened)return;var i=pages.indexOf(e.target);
+if(e.isIntersecting&&e.intersectionRatio>.3){e.target.classList.add('in');[].forEach.call($('dots').children,function(b,j){b.classList.toggle('on',j===i)});if(i>0)$('cue').style.opacity=0}})},{threshold:[.3,.6]});
+pages.forEach(function(p){io.observe(p)});
+
+// ---------- open / close the envelope ----------
+function openInvite(push){if(opened)return;opened=true;startSound();var env=$('env');env.classList.add('opening');
 if(push){try{history.pushState({opened:1},'',location.href)}catch(e){}}
-setTimeout(function(){burst(innerWidth/2,innerHeight*.4,70)},500)}
-function showCover(){$('gate').classList.remove('gone');$('back').classList.remove('show');$('lb').classList.remove('on');
-if(window.restartPolaroids)restartPolaroids();setTimeout(function(){scrollTo(0,0)},600);$('open').focus({preventScroll:true})}
+var T=REDUCE?0:1;
+setTimeout(function(){document.body.classList.add('opened');document.documentElement.classList.add('snap');scrollTo(0,0);buildGarland();$('p1').classList.add('in');Fan.show();$('dots').children[0].classList.add('on')},1500*T);
+setTimeout(function(){env.classList.add('gone')},1750*T);
+setTimeout(function(){burst(innerWidth/2,innerHeight*.42,90)},1450*T)}
+function showCover(){if(!opened)return;opened=false;var env=$('env');document.documentElement.classList.remove('snap');
+env.classList.remove('gone');setTimeout(function(){env.classList.remove('opening')},REDUCE?0:650);
+setTimeout(function(){document.body.classList.remove('opened');scrollTo(0,0);pages.forEach(function(p){p.classList.remove('in')});Fan.hide();$('cue').style.opacity='';[].forEach.call($('dots').children,function(b){b.classList.remove('on')})},REDUCE?0:600);
+$('open').focus({preventScroll:true})}
 $('open').onclick=function(){openInvite(true)};
-$('back').onclick=function(){if(history.state&&history.state.opened)history.back();else showCover()};
+function goCover(){if(history.state&&history.state.opened)history.back();else showCover()}
+$('back').onclick=goCover;$('toCover').onclick=goCover;
+$('toTop').onclick=function(){pages.forEach(function(p,i){if(i)p.classList.remove('in')});$('p1').scrollIntoView({behavior:'smooth'})};
 addEventListener('popstate',function(e){if(e.state&&e.state.opened)openInvite(false);else showCover()});
-
-// ---------- gold foil burst ----------
-function burst(cx,cy,n){var cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:40';
-cv.width=innerWidth;cv.height=innerHeight;document.body.appendChild(cv);var x=cv.getContext('2d'),cols=['#c9a24b','#ecd9a0','#f7f0e1','#e3c874','#8e1a2e'];
-var p=[];for(var i=0;i<n;i++){var a=Math.random()*6.28,v=Math.random()*8+2;p.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,c:cols[i%5],w:Math.random()*4+2,h:Math.random()*8+4,r:Math.random()*6})}
-var f=0;(function loop(){x.clearRect(0,0,cv.width,cv.height);p.forEach(function(q){q.vy+=.18;q.vx*=.99;q.x+=q.vx;q.y+=q.vy;q.r+=.15;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;x.globalAlpha=Math.max(0,1-f/130);x.fillRect(0,0,q.w,q.h*Math.abs(Math.cos(q.r*1.3))+1);x.restore()});
-if(++f<130)requestAnimationFrame(loop);else cv.remove()})()}
-
-// ---------- countdown (to 12 pm Lagos time, Dec 25, 2026) ----------
-(function(){var T=Date.UTC(2026,11,25,11,0,0),el=$('count');
-function u(){var d=T-Date.now();if(d<=0){el.innerHTML='<b style="font-size:22px;font-style:italic;color:#6b0f1e">Merry Christmas</b>';return}
-var h='';[['days',86400000],['hours',3600000],['min',60000],['sec',1000]].forEach(function(a){var n=Math.floor(d/a[1]);d-=n*a[1];h+='<div><b>'+n+'</b>'+a[0]+'</div>'});el.innerHTML=h}
-u();setInterval(u,1000)})();
-
-// ---------- form ----------
-var choice='',lastReply='';
-document.querySelectorAll('.choice button').forEach(function(b){b.onclick=function(){
-document.querySelectorAll('.choice button').forEach(function(o){o.classList.remove('on')});b.classList.add('on');choice=b.dataset.v;
-$('guestwrap').style.display=choice==='no'?'none':'block'}});
-var LINE={yes:'Joyfully accepting',maybe:'Hoping to make it, will confirm soon',no:'Regretfully unable to attend'};
-$('send').onclick=async function(){
-if(this.disabled)return;
-var name=$('name').value.trim(),err=$('err');err.textContent='';
-if(!name){err.textContent='Please tell us your name.';return}
-if(!choice){err.textContent='Please let us know if you will join us.';return}
-var plus=choice==='no'?0:+$('plus').value,g=choice==='no'?0:1+plus,msg=$('msg').value.trim(),saved=false,btn=this;
-btn.disabled=true;btn.textContent='SENDING';
-try{var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},8000);
-var res=await fetch('/.netlify/functions/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,
-body:JSON.stringify({name:name,response:choice,guests:g,note:msg,invite:GUEST?KEY:''})});clearTimeout(tm);saved=res.ok}catch(e){}
-btn.disabled=false;btn.textContent='RSVP';
-$('formcard').style.display='none';$('done').style.display='block';$('cpmsg').textContent='';
-$('doneT').textContent={yes:'Delighted',maybe:'Hope to see you',no:'With love'}[choice];
-var p={yes:'Thank you, '+name+'. We have you down for '+g+(g>1?' guests':' guest')+'. The address will follow shortly.',
-maybe:'Thank you, '+name+'. We have you as a maybe. Please let us know once you can confirm.',
-no:'Thank you for letting us know, '+name+'. You will be missed, and we are sending you warm wishes this season.'}[choice];
-if(!saved)p+=' To be sure the hosts receive your reply, please also send it on WhatsApp.';
-$('doneP').textContent=p;
-var t='Hello, this is '+name+'. RSVP for the '+PARTY.host+' Christmas Party ('+PARTY.shortDate+'):\n'+LINE[choice]+(choice!=='no'?', '+g+' attending.':'.')+(msg?'\nNote: '+msg:'');
-lastReply=t;$('preview').textContent=t;
-['preview','wa','copy'].forEach(function(i){$(i).style.display=saved?'none':''});
-$('wa').href='https://wa.me/'+PARTY.whatsapp+'?text='+encodeURIComponent(t);
-if(choice==='yes')burst(innerWidth/2,innerHeight*.45,110);
-$('done').scrollIntoView({behavior:'smooth',block:'center'})};
-$('copy').onclick=async function(){try{await navigator.clipboard.writeText(lastReply);$('cpmsg').textContent='Copied. Paste it in a message to the hosts.'}catch(e){$('cpmsg').textContent='Couldn\u2019t copy automatically. Select the reply above and copy it.'}};
-$('again').onclick=function(){$('done').style.display='none';$('formcard').style.display='block';$('formcard').scrollIntoView({behavior:'smooth',block:'start'})};
-
+addEventListener('resize',function(){if(opened)buildGarland()});
 </script>
 </body>
 </html>
