@@ -79,7 +79,7 @@ textarea{min-height:64px;resize:vertical}
 .again{margin-top:16px;background:none;border:0;font:inherit;font-style:italic;font-size:17px;color:#8a6424;text-decoration:underline;cursor:pointer}
 .small{font-size:15px;font-style:italic;color:#5b4a22;min-height:1.3em;margin:12px 0 0}
 
-#mute{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:#3d0811cc;color:var(--gold2);cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+#mute{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:#3d0811cc;color:var(--gold2);cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
 #mute svg{width:20px;height:20px}
 .sign{text-align:center;font-family:'Mrs Saint Delafield',cursive;font-size:62px;margin:0;line-height:1.2}
 @media(prefers-reduced-motion:reduce){.seal{animation:none}}
@@ -191,7 +191,7 @@ var PARTY={
   shortDate:"Fri, 25 Dec",
   time:"To be shared",
   place:"Address to be shared",
-  dress:"Festive red, green or gold",
+  dress:"Festive red, green, gold or white",
   rsvpBy:"Monday, 21 December",
   calDay:"20261225",                 // all-day calendar entry while the time is not set
   start:"", end:""                   // once the time is set, e.g. "20261225T160000Z" and "20261225T220000Z" (UTC)
