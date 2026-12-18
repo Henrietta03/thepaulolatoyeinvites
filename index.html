@@ -93,7 +93,7 @@ button{font:inherit}
 @keyframes sheen{to{background-position:100% 100%}}
 #p1 .cue{color:#5a0f1c}
 .card{position:relative;width:min(94vw,460px);min-height:min(calc(100svh - 120px),760px);background:radial-gradient(ellipse at 70% 20%,#fbf5ea,#f3e7d4 60%,#eadac2);color:var(--ink);
-  box-shadow:0 30px 70px #000a;padding:44px 18px 30px calc(min(94vw,460px) * .31);text-align:center;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+  box-shadow:0 30px 70px #000a;padding:48px 26px 34px;text-align:center;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
   transform:scale(1.03);opacity:0;transition:transform 2.4s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .in .card{transform:none;opacity:1}
 .card::before{content:"";position:absolute;inset:10px;border:1px solid #b8862f;pointer-events:none}
@@ -214,19 +214,6 @@ body.opened #dots{opacity:1;visibility:visible}
   <div class="ly e-flap"></div>
   <svg class="deco tl" viewBox="0 0 120 120"><g fill="none" stroke="#d9b26a" stroke-width="1.1" stroke-linecap="round"><path d="M10 110C30 70 60 40 110 20"/><path d="M30 80l-12-14M30 80l16-6M48 62l-10-16M48 62l18-4M66 46l-6-16M66 46l18-2M84 34l-2-14M84 34l16 2"/></g></svg>
   <svg class="deco br" viewBox="0 0 120 120"><g fill="none" stroke="#d9b26a" stroke-width="1.1" stroke-linecap="round"><path d="M10 110C30 70 60 40 110 20"/><path d="M30 80l-12-14M30 80l16-6M48 62l-10-16M48 62l18-4M66 46l-6-16M66 46l18-2M84 34l-2-14M84 34l16 2"/></g></svg>
-  <div class="band"></div>
-  <svg class="bow" viewBox="0 0 320 200">
-    <use href="#bowHalf"/><use href="#bowHalf" transform="translate(320 0) scale(-1 1)"/>
-    <ellipse cx="160" cy="100" rx="24" ry="26" fill="url(#velvet)"/><ellipse cx="160" cy="100" rx="24" ry="26" fill="url(#velvetHi)"/><path d="M146 92Q160 86 174 92" stroke="#1c0307" stroke-opacity=".5" fill="none" stroke-width="2"/>
-  </svg>
-  <svg class="holly" viewBox="0 0 150 120">
-    <use href="#sprig" x="40" y="10" width="34" height="86" transform="rotate(-55 57 53)"/>
-    <use href="#sprig" x="58" y="22" width="30" height="80" transform="rotate(-20 73 62)"/>
-    <use href="#leaf" x="40" y="30" width="56" height="24" transform="rotate(25 68 42)"/>
-    <use href="#leaf" x="52" y="44" width="52" height="22" transform="rotate(70 78 55)"/>
-    <use href="#berry" x="52" y="30" width="12" height="12"/><use href="#berry" x="62" y="26" width="11" height="11"/><use href="#berry" x="58" y="38" width="11" height="11"/>
-    <use href="#bell" x="70" y="62" width="26" height="28"/><use href="#bell" x="92" y="74" width="24" height="26"/>
-  </svg>
 </div>
 <div id="sound" class="hide">&#9835; Tap anywhere for music</div>
 
@@ -234,8 +221,6 @@ body.opened #dots{opacity:1;visibility:visible}
   <!-- 1 · The card -->
   <section class="page" id="p1" aria-label="Invitation">
     <div class="card">
-      <div class="ribbon"></div>
-      <svg class="garland" id="garland" aria-hidden="true"></svg>
       <p class="dear rv" id="dear" style="--d:.5" hidden></p>
       <p class="caps rv" style="--d:.6">You are cordially invited</p>
       <div class="orn rv" style="--d:.8">&#10022;</div>
@@ -377,22 +362,7 @@ for(var y=4;y<98;y+=3.2){var w=12*(1-y/130);d1+='M20 '+y+'l'+(-w).toFixed(1)+' '
 el('path',{d:'M20 100V2',stroke:'#3b2a14','stroke-width':1.4},g);el('path',{d:d1,stroke:'#2e5e3a','stroke-width':1.3,'stroke-linecap':'round'},g);el('path',{d:d2,stroke:'#1f4a2c','stroke-width':1.3,'stroke-linecap':'round'},g)})();
 
 // ---------- card garland: ribbon bow, pine, berries, bells ----------
-function buildGarland(){var s=$('garland'),card=s.parentNode,W=card.clientWidth,H=card.clientHeight;s.setAttribute('viewBox','0 0 '+(W*.34)+' '+H);s.innerHTML='';
-var cx=W*.09+15,top=H*.1,end=H*.74,step=30,n=0;
-// evenly spaced, mirrored pairs of pine sprigs down the ribbon
-for(var y=top+34;y<end;y+=step,n++){
-  el('use',{href:'#sprig',x:cx-15,y:y-70,width:30,height:76,transform:'rotate(-38 '+cx+' '+y+')'},s);
-  el('use',{href:'#sprig',x:cx-15,y:y-70,width:30,height:76,transform:'rotate(38 '+cx+' '+y+')'},s);
-  if(n%2===1){[-1,1].forEach(function(side){el('use',{href:'#berry',x:cx+side*14-4.5,y:y-16,width:9,height:9},s);el('use',{href:'#berry',x:cx+side*19-4,y:y-10,width:8,height:8},s)})}}
-// a matching pair of holly leaves under the bow
-el('use',{href:'#leaf',x:cx,y:top+44,width:44,height:19,transform:'rotate(30 '+cx+' '+(top+53)+')'},s);
-el('use',{href:'#leaf',x:cx-44,y:top+44,width:44,height:19,transform:'rotate(-30 '+cx+' '+(top+53)+')'},s);
-var bw=Math.min(150,W*.36),bh=bw*200/320;
-el('use',{href:'#bowHalf',x:cx-bw/2,y:top-bh/2,width:bw,height:bh},s);
-var g=el('g',{transform:'translate('+(cx*2)+' 0) scale(-1 1)'},s);el('use',{href:'#bowHalf',x:cx-bw/2,y:top-bh/2,width:bw,height:bh},g);
-el('ellipse',{cx:cx,cy:top,rx:bw*.075,ry:bw*.08,fill:'url(#velvet)'},s);
-[[-11,44],[11,44],[0,64]].forEach(function(b,i){var bx=cx+b[0],byy=top+b[1];el('path',{d:'M'+cx+' '+(top+6)+'L'+bx+' '+byy,stroke:'#8a6424','stroke-width':1},s);
-el('use',{href:'#bell',x:bx-11,y:byy-3,width:22,height:24,class:'orb',style:'--dl:'+(i*.6)+'s'},s)})}
+function buildGarland(){}
 
 // ---------- the tree: glowing tinsel tree ----------
 (function(){var s=$('tree');
@@ -505,11 +475,18 @@ hit(tb,'shake');hit(tb+BEAT/2,'shake');if(i%2===1)hit(tb,'clap')}
 return total*BEAT}
 function loop(){if(!Au.started)return;var now=Au.ctx.currentTime;if(Au.next<now+.1)Au.next=now+.15;
 var len=playSong(Au.next);Au.next+=len;setTimeout(loop,Math.max(200,(Au.next-Au.ctx.currentTime-1.5)*1000))}
-function startSound(){try{if(!Au.ctx)setup();Au.ctx.resume();
+var SILENT=new Audio('data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');SILENT.loop=true;SILENT.setAttribute('playsinline','');SILENT.volume=.01;
+function unlockAudio(){try{if('audioSession' in navigator)navigator.audioSession.type='playback'}catch(e){}
+try{var pr=SILENT.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
+try{if(!Au.ctx)setup();if(Au.ctx.state!=='running')Au.ctx.resume();
+// a one-sample blip in the same tap fully wakes the audio on iOS
+var b=Au.ctx.createBuffer(1,1,22050),src=Au.ctx.createBufferSource();src.buffer=b;src.connect(Au.ctx.destination);src.start(0)}catch(e){}}
+function startSound(){try{unlockAudio();
 if(!Au.started){Au.started=true;loop()}
 Au.master.gain.cancelScheduledValues(0);Au.master.gain.setTargetAtTime(Au.on?.9:0,Au.ctx.currentTime,Au.on?2:.3)}catch(e){}}
-$('mute').onclick=function(){if(!Au.started){Au.on=true;startSound();$('mute').innerHTML=ICON_ON;return}
-Au.on=!Au.on;this.innerHTML=Au.on?ICON_ON:ICON_OFF;Au.master.gain.setTargetAtTime(Au.on?.9:0,Au.ctx.currentTime,.4)};
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Au.ctx&&Au.ctx.state!=='running'&&Au.started)Au.ctx.resume()});
+$('mute').onclick=function(){if(!Au.started||(Au.ctx&&Au.ctx.state!=='running')){Au.on=true;startSound();$('mute').innerHTML=ICON_ON;$('sound').classList.add('hide');return}
+Au.on=!Au.on;this.innerHTML=Au.on?ICON_ON:ICON_OFF;if(Au.on){try{SILENT.play()}catch(e){}}else SILENT.pause();Au.master.gain.setTargetAtTime(Au.on?.9:0,Au.ctx.currentTime,.4)};
 
 // ---------- pages: reveal on scroll + dots ----------
 var pages=[].slice.call(document.querySelectorAll('.page')),opened=false;
@@ -533,8 +510,10 @@ addEventListener('resize',function(){if(opened)buildGarland()});
 setTimeout(openInvite,REDUCE?300:1400);
 // music can only start after a tap: browsers block sound until then
 (function(){var shown=false;setTimeout(function(){if(!Au.started){$('sound').classList.remove('hide');shown=true}},2800);
-function go(e){if(e&&e.target&&e.target.closest&&e.target.closest('#mute'))return;if(!Au.started&&Au.on!==false)startSound();$('sound').classList.add('hide');removeEventListener('pointerdown',go,true);removeEventListener('keydown',go,true);removeEventListener('touchend',go,true)}
-addEventListener('pointerdown',go,true);addEventListener('keydown',go,true);addEventListener('touchend',go,true)})();
+var EV=['touchend','click','keydown','pointerup'];
+function go(e){if(e&&e.target&&e.target.closest&&e.target.closest('#mute'))return;if(Au.on===false)return;startSound();
+setTimeout(function(){if(Au.ctx&&Au.ctx.state==='running'){$('sound').classList.add('hide');EV.forEach(function(t){removeEventListener(t,go,true)})}},250)}
+EV.forEach(function(t){addEventListener(t,go,true)})})();
 </script>
 </body>
 </html>
