@@ -30,6 +30,8 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#7a14
 
 /* ---------- hanging polaroids ---------- */
 .line{position:relative;width:100vw;height:clamp(196px,30vh,262px);margin:-8px 0 6px;flex:none;pointer-events:none}
+.pol{pointer-events:auto;cursor:zoom-in}
+.pol:hover .ph{box-shadow:0 14px 28px #000a,0 2px 4px #0006}
 .line svg.thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pol{position:absolute;left:0;top:0;width:var(--pw);transform-origin:50% -10px;will-change:transform}
 .pol .ph{background:#fbf7ef;padding:6px 6px 22px;box-shadow:0 10px 22px #0008,0 2px 4px #0006;position:relative}
@@ -40,6 +42,18 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#7a14
 .pol .clip{position:absolute;left:50%;top:-15px;width:11px;height:27px;margin-left:-5.5px;border-radius:2px;background:linear-gradient(90deg,#8a6424,#ecd29a 45%,#b8862f 60%,#7a5518);box-shadow:0 2px 3px #0007;z-index:2}
 .pol .clip::after{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:1px;background:#5a3f0c99}
 @media(prefers-reduced-motion:reduce){.pol{transition:none}}
+
+/* ---------- back to cover + photo viewer ---------- */
+#back{position:fixed;left:calc(70px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));z-index:30;height:46px;padding:0 16px 0 10px;border-radius:23px;border:1px solid var(--gold);background:#3d0811cc;color:var(--gold2);cursor:pointer;display:flex;align-items:center;gap:8px;font:600 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .5s,visibility .5s,transform .5s}
+#back.show{opacity:1;visibility:visible;transform:none}
+#back svg{width:26px;height:26px}
+#lb{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#1c0307e6;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;cursor:zoom-out;padding:24px}
+#lb.on{opacity:1;visibility:visible}
+#lb .big{background:#fbf7ef;padding:12px 12px 46px;box-shadow:0 30px 70px #000c;transform:rotate(-2deg) scale(.9);transition:transform .45s cubic-bezier(.2,1.4,.4,1);position:relative;max-width:min(86vw,440px)}
+#lb.on .big{transform:rotate(-1.5deg) scale(1)}
+#lb img{display:block;width:100%;max-height:68vh;object-fit:cover}
+#lb .cap{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:30px 'Mrs Saint Delafield',cursive;color:#6b0f1e}
+#lb .x{position:absolute;top:-16px;right:-16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:#3d0811;color:var(--gold2);font:22px/1 Georgia,serif;cursor:pointer}
 
 /* ---------- cards ---------- */
 main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:48px 18px 70px}
@@ -204,6 +218,8 @@ textarea{min-height:64px;resize:vertical}
 </main>
 
 <button id="mute" aria-label="Toggle sound"></button>
+<button id="back" aria-label="Back to the cover"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#b8862f"/><circle cx="13" cy="13" r="8" fill="none" stroke="#3a2504" stroke-width=".8"/><path d="M8 13.5l5-3.6 5 3.6M10 12.5v3.5h6v-3.5" fill="none" stroke="#3a2504" stroke-width="1.1"/></svg>Cover</button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo"><div class="big"><img alt=""><div class="cap"></div><button class="x" aria-label="Close photo">&times;</button></div></div>
 
 <script>
 // ===== Party details: edit these =====
@@ -270,13 +286,18 @@ gap=pw*1.38;sag=Math.min(44,H*.19);
 path.setAttribute('d','M-20 '+(y0-2)+' Q '+W/2+' '+(y0+2*sag)+' '+(W+20)+' '+(y0-2));
 var need=Math.ceil(W/gap)+2;while(items.length<need)items.push(make())}
 function yAt(x){var u=x/W;return y0+4*sag*u*(1-u)}
-function frame(now){if(gate.classList.contains('gone')&&now-gate._goneAt>1500)return;
+var running=false;function frame(now){if(gate.classList.contains('gone')&&now-gate._goneAt>1500){running=false;return}running=true;
 var dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)off+=speed*dt;var span=items.length*gap;
 items.forEach(function(it,i){var x=((i*gap+off)%span)-gap;if(it.px!==undefined&&x<it.px-span/2)fill(it.el);it.px=x;
 var cx=x+pw/2,ang=Math.atan(4*sag/W*(1-2*cx/W))*57.3*.6,sway=reduce?0:Math.sin(now/950+it.sw)*it.amp;
 it.el.style.transform='translate('+x.toFixed(1)+'px,'+(yAt(cx)+5).toFixed(1)+'px) rotate('+(ang+it.tilt+sway).toFixed(2)+'deg)'});
 requestAnimationFrame(frame)}
-layout();addEventListener('resize',layout);requestAnimationFrame(frame)})();
+layout();addEventListener('resize',layout);requestAnimationFrame(frame);
+window.restartPolaroids=function(){last=performance.now();if(!running){running=true;requestAnimationFrame(frame)}};
+line.addEventListener('click',function(e){var pol=e.target.closest('.pol');if(!pol)return;var img=pol.querySelector('img');if(!img)return;
+var lb=$('lb');lb.querySelector('img').src=img.src;lb.querySelector('.cap').textContent=pol.querySelector('.cap').textContent;lb.classList.add('on');lb.querySelector('.x').focus()})})();
+$('lb').onclick=function(){this.classList.remove('on')};
+addEventListener('keydown',function(e){if(e.key==='Escape')$('lb').classList.remove('on')});
 
 // ---------- falling snow + drifting gold dust ----------
 (function(){var cv=$('fx'),x=cv.getContext('2d'),W,H,sn=[],gd=[];
@@ -337,7 +358,14 @@ $('mute').onclick=function(){if(!Au.started){Au.on=true;startSound();$('mute').i
 Au.on=!Au.on;this.innerHTML=Au.on?ICON_ON:ICON_OFF;Au.master.gain.setTargetAtTime(Au.on?.9:0,Au.ctx.currentTime,.4)};
 
 // ---------- gate ----------
-$('open').onclick=function(){startSound();$('gate').classList.add('gone');$('gate')._goneAt=performance.now();setTimeout(function(){burst(innerWidth/2,innerHeight*.4,70)},500)};
+function openInvite(push){startSound();$('gate').classList.add('gone');$('gate')._goneAt=performance.now();$('back').classList.add('show');
+if(push){try{history.pushState({opened:1},'',location.href)}catch(e){}}
+setTimeout(function(){burst(innerWidth/2,innerHeight*.4,70)},500)}
+function showCover(){$('gate').classList.remove('gone');$('back').classList.remove('show');$('lb').classList.remove('on');
+if(window.restartPolaroids)restartPolaroids();setTimeout(function(){scrollTo(0,0)},600);$('open').focus({preventScroll:true})}
+$('open').onclick=function(){openInvite(true)};
+$('back').onclick=function(){if(history.state&&history.state.opened)history.back();else showCover()};
+addEventListener('popstate',function(e){if(e.state&&e.state.opened)openInvite(false);else showCover()});
 
 // ---------- gold foil burst ----------
 function burst(cx,cy,n){var cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:40';
