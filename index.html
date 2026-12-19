@@ -91,7 +91,7 @@ button{font:inherit}
 #p1{background:linear-gradient(125deg,#a9782a,#e9c97c 22%,#f8e7b4 38%,#cfa452 55%,#f3dc9c 72%,#b8862f 92%);background-size:220% 220%;animation:sheen 12s ease-in-out infinite alternate}
 #p1::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#fff6 0,transparent 60%),var(--damask);opacity:.45;pointer-events:none}
 @keyframes sheen{to{background-position:100% 100%}}
-#p1 .cue{color:#5a0f1c}
+.goldpg .cue{color:#5a0f1c}
 .card{position:relative;width:min(94vw,460px);min-height:min(calc(100svh - 120px),760px);background:radial-gradient(ellipse at 70% 20%,#fbf5ea,#f3e7d4 60%,#eadac2);color:var(--ink);
   box-shadow:0 30px 70px #000a;padding:48px 26px 34px;text-align:center;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
   transform:scale(1.03);opacity:0;transition:transform 2.4s cubic-bezier(.2,.8,.2,1),opacity .6s}
@@ -216,26 +216,9 @@ body.opened #dots{opacity:1;visibility:visible}
 <div id="sound" class="hide">&#9835; Tap anywhere for music</div>
 
 <main id="story">
-  <!-- 1 · The card -->
-  <section class="page" id="p1" aria-label="Invitation">
-    <div class="card">
-      <p class="dear rv" id="dear" style="--d:.5" hidden></p>
-      <p class="caps rv" style="--d:.6">You are cordially invited</p>
-      <div class="orn rv" style="--d:.8">&#10022;</div>
-      <p class="to rv" style="--d:1">to</p>
-      <p class="host rv" style="--d:1.2">Fikayo&rsquo;s</p>
-      <p class="xmas rv" style="--d:1.5">Christmas</p>
-      <p class="party gd rv" style="--d:1.8">PARTY</p>
-      <div class="orn rv" style="--d:2.1">&#10022;</div>
-      <p class="when rv" style="--d:2.3"><span id="c-date"></span><br><span id="c-time"></span></p>
-      <div class="fan" id="fan" role="button" tabindex="0" aria-label="Photos. Tap to see the next one"></div>
-      <p class="tapnote rv" style="--d:3.6">tap the photos</p>
-    </div>
-    <div class="cue" id="cue">SCROLL<svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
-  </section>
 
   <!-- 2 · Tree -->
-  <section class="page emb" id="p2" aria-label="Please join us">
+  <section class="page emb goldpg" id="p2" aria-label="Please join us">
     <div class="frame"></div>
     <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
     <div class="inner">
@@ -247,10 +230,11 @@ body.opened #dots{opacity:1;visibility:visible}
       <p class="host rg rv" style="--d:1.8">Fikayo</p>
       <p class="pof rg rv" style="--d:2.1">HOUSE OF POF</p>
     </div>
+    <div class="cue" id="cue">SCROLL<svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
   </section>
 
   <!-- 3 · Details -->
-  <section class="page emb goldpg" id="p3" aria-label="The details">
+  <section class="page emb" id="p3" aria-label="The details">
     <div class="frame"></div>
     <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
     <div class="inner">
@@ -264,7 +248,7 @@ body.opened #dots{opacity:1;visibility:visible}
   </section>
 
   <!-- 4 · Menu -->
-  <section class="page emb" id="p4" aria-label="The menu">
+  <section class="page emb goldpg" id="p4" aria-label="The menu">
     <div class="frame"></div>
     <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
     <div class="inner" id="menu">
@@ -273,7 +257,7 @@ body.opened #dots{opacity:1;visibility:visible}
   </section>
 
   <!-- 5 · RSVP -->
-  <section class="page emb goldpg" id="p5" aria-label="RSVP">
+  <section class="page emb" id="p5" aria-label="RSVP">
     <div class="frame"></div>
     <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
     <div class="inner">
@@ -282,19 +266,6 @@ body.opened #dots{opacity:1;visibility:visible}
       <a class="btn rv" style="--d:.7" id="rsvp" href="#" target="_blank" rel="noopener">RSVP here</a>
       <p class="by rv" style="--d:.9" id="by"></p>
       <p class="pnote rv" style="--d:1.1" id="pnote" hidden></p>
-    </div>
-  </section>
-
-  <!-- 6 · Thank you -->
-  <section class="page emb" id="p6" aria-label="Thank you">
-    <div class="frame"></div>
-    <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
-    <div class="inner">
-      <h2 class="ttl rg rv"><small>&nbsp;</small><span>Thank You</span></h2>
-      <p class="lede rv" style="--d:.4">Thank you for being part of this magical season. Your presence fills our home with warmth, laughter and the true spirit of Christmas. Let&rsquo;s make beautiful memories together.</p>
-      <p class="caps rg rv" style="--d:.8;font-size:10.5px">With love,</p>
-      <p class="sign rg rv" style="--d:1">Fikayo</p>
-      <div class="again rv" style="--d:1.3"><button class="ghost" id="toCover">Open the envelope again</button><button class="ghost" id="toTop">Watch from the start</button></div>
     </div>
   </section>
 </main>
@@ -320,13 +291,6 @@ var MENU=[
   ["Mains",["Fried rice and coleslaw","Egusi soup and poundo"]],
   ["Desserts",["Banana bread"]],
   ["Drinks",["Yoghurt","Juice"]]
-];
-// Photos in the card's fan (files in the photos folder)
-var PHOTOS=[
-  {src:"photos/1.jpg"},
-  {src:"photos/2.jpg"},
-  {src:"photos/3.jpg"}
-  // add more like: ,{src:"photos/4.jpg", caption:"Christmas 2025"}
 ];
 // Personal links: the page link + #key, e.g. …#ada
 var GUESTS={
@@ -378,8 +342,8 @@ for(var b=0;b<16;b++){var y0=60+b*17.5,pd='',up=b%2;for(var k=0;k<=28;k++){var t
 var p=el('path',{d:pd,fill:'none',stroke:cols[b%5],'stroke-width':rnd(1.6,3).toFixed(1),'stroke-opacity':rnd(.55,.9).toFixed(2),'stroke-linecap':'round','stroke-dasharray':'2 3',class:'gar',style:'--d:'+(b*.08).toFixed(2)},tin);
 var L=p.getTotalLength?p.getTotalLength():300;p.style.setProperty('--len',L)}
 // lights
-var lc=['#fff6e6','#ffe2c4','#ffd1b8','#fff','#ffcf8a'],lg=el('g',{filter:'url(#glow)'},s);
-for(var i=0;i<170;i++){y=rnd(50,336);var w2=hw(y)*.95,x=150+rnd(-w2,w2);el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:rnd(.8,2.2).toFixed(1),fill:lc[i%5],class:'lt',style:'--t:'+rnd(1.2,3).toFixed(2)+'s;--dl:'+rnd(0,3).toFixed(2)+'s'},lg)}
+var lc=['#fff6e6','#ffe2c4','#ffd1b8','#fff','#ffcf8a'],lg=el('g',{},s);
+for(var i=0;i<120;i++){y=rnd(50,336);var w2=hw(y)*.95,x=150+rnd(-w2,w2);el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:rnd(.8,2.2).toFixed(1),fill:lc[i%5],class:'lt',style:'--t:'+rnd(1.2,3).toFixed(2)+'s;--dl:'+rnd(0,3).toFixed(2)+'s'},lg)}
 // ornaments and bows
 var oc=['#b3122b','#8a1a2d','#e0b866','#c23a4f'];
 for(i=0;i<20;i++){y=rnd(80,325);w2=hw(y)*.82;x=150+rnd(-w2,w2);var o=el('g',{class:'orb',style:'--dl:'+rnd(0,3).toFixed(2)+'s'},s);
@@ -390,32 +354,18 @@ el('circle',{cx:150,cy:34,r:26,fill:'#ffe0a0',opacity:.5,filter:'url(#bigglow)'}
 el('path',{d:sp+'Z',fill:'url(#goldR)',stroke:'#fff1c2','stroke-width':.8,filter:'url(#glow)'},st)})();
 
 // ---------- fill in the details ----------
-$('c-date').textContent=PARTY.date.toUpperCase();$('c-time').textContent=PARTY.time.toUpperCase();
 $('d-date').textContent=PARTY.date;$('d-time').textContent=PARTY.time;$('d-place').textContent=PARTY.place;$('d-place2').textContent=PARTY.place2;$('d-dress').textContent=PARTY.dress;
 $('by').textContent='Kindly reply by '+PARTY.rsvpBy;
 $('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(PARTY.host+"'s Christmas Party")+'&dates='+PARTY.start+'/'+PARTY.end+'&details='+encodeURIComponent('Hosted by '+PARTY.host+' · House of POF');
 if(PARTY.rsvpForm){$('rsvp').href=PARTY.rsvpForm}else{$('rsvp').textContent='RSVP form coming soon';$('rsvp').setAttribute('aria-disabled','true');$('rsvp').removeAttribute('href');$('rsvp').onclick=function(e){e.preventDefault()}}
 (function(){var m=$('menu');MENU.forEach(function(sec,i){var d=document.createElement('div');d.className='menu-sec rv';d.style.setProperty('--d',.4+i*.35);
 var h=document.createElement('h3');h.className='rg';h.textContent=sec[0].toUpperCase();d.appendChild(h);sec[1].forEach(function(it){var p=document.createElement('p');p.textContent=it;d.appendChild(p)});m.appendChild(d)})})();
-if(GUEST){[['dear','Dear '+GUEST.name+',']].forEach(function(x){$(x[0]).textContent=x[1];$(x[0]).hidden=false});
-$('pnote').textContent=GUEST.note;$('pnote').hidden=false;document.title='Christmas invite for '+GUEST.name}
+if(GUEST){$('pnote').textContent=GUEST.note;$('pnote').hidden=false;document.title='Christmas invite for '+GUEST.name}
 
 // ---------- countdown to 12 pm Lagos time ----------
 (function(){var T=Date.UTC(2026,11,25,11,0,0),c=$('count');
 function u(){var d=T-Date.now();if(d<=0){c.innerHTML='<b style="font:400 40px var(--script)" class="rg">Merry Christmas!</b>';return}
 var h='';[['days',864e5],['hours',36e5],['min',6e4],['sec',1e3]].forEach(function(a){var n=Math.floor(d/a[1]);d-=n*a[1];h+='<div><b>'+n+'</b>'+a[0]+'</div>'});c.innerHTML=h}u();setInterval(u,1000)})();
-
-// ---------- photo fan: tap to shuffle ----------
-var Fan=(function(){var f=$('fan'),cards=[],busy=false,LAY=[[-46,14,-12],[0,0,3],[46,16,13]];
-PHOTOS.forEach(function(p){var d=document.createElement('div');d.className='pf';d.innerHTML='<img alt="Photo"><div class="cap"></div>';d.querySelector('img').src=p.src;d.querySelector('.cap').textContent=p.caption||'';f.appendChild(d);cards.push(d)});
-function lay(){var n=cards.length;cards.forEach(function(c,i){var k=n-1-i,L=LAY[Math.min(k,2)]||LAY[2];if(n<3&&k===0)L=[0,0,2];
-c.style.zIndex=10+i;c.style.opacity=k>2?0:1;c.style.transform='translate('+L[0]+'px,'+L[1]+'px) rotate('+L[2]+'deg)'})}
-function show(){cards.forEach(function(c,i){c.style.transitionDelay=(2.6+i*.25)+'s'});lay();setTimeout(function(){cards.forEach(function(c){c.style.transitionDelay='0s'})},4200)}
-function hide(){cards.forEach(function(c){c.style.transitionDelay='0s';c.style.opacity=0;c.style.transform='translateY(40px) scale(.7)'})}
-function next(){if(busy||cards.length<2)return;busy=true;var top=cards[cards.length-1];top.style.transform='translate(140%,-30px) rotate(28deg)';
-setTimeout(function(){cards.pop();cards.unshift(top);lay();setTimeout(function(){busy=false},450)},380)}
-f.addEventListener('click',next);f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
-return{show:show,hide:hide}})();
 
 // ---------- falling snow + gold dust ----------
 (function(){var cv=$('fx'),x=cv.getContext('2d'),W,H,sn=[],gd=[];
@@ -447,12 +397,21 @@ var SONG=[[74,1],[73,.75],[71,.25],[69,1.5],[67,.5],[66,1],[64,1],[62,1.5],
 var CHORDS={D:{pc:[2,6,9],root:38},G:{pc:[7,11,2],root:43},A:{pc:[9,1,4],root:45}};
 function hz(m){return 440*Math.pow(2,(m-69)/12)}
 function setup(){var A=window.AudioContext||window.webkitAudioContext,c=Au.ctx=new A();
-var m=Au.master=c.createGain();m.gain.value=0;var comp=c.createDynamicsCompressor();
-var len=c.sampleRate*2.5,buf=c.createBuffer(2,len,c.sampleRate);
-for(var ch=0;ch<2;ch++){var d=buf.getChannelData(ch);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
-var rv=c.createConvolver();rv.buffer=buf;var wet=c.createGain();wet.gain.value=.32;
-Au.bus=c.createGain();Au.bus.connect(m);Au.bus.connect(rv);rv.connect(wet);wet.connect(m);m.connect(comp);comp.connect(c.destination);
-var nb=c.createBuffer(1,c.sampleRate*.3,c.sampleRate),nd=nb.getChannelData(0);for(i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;Au.noise=nb}
+var m=Au.master=c.createGain();m.gain.value=0;m.connect(c.destination);
+var nb=c.createBuffer(1,c.sampleRate*.3,c.sampleRate),nd=nb.getChannelData(0);for(var i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;Au.noise=nb}
+// Render the whole song once (off the main timeline) into a buffer, so playback is one smooth looping track
+function renderSong(done){var live=Au.ctx,sr=live.sampleRate,beats=0;SONG.forEach(function(n){beats+=n[1]});var len=(Math.ceil(beats)+1)*BEAT;
+var OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,oc=new OAC(2,Math.ceil(sr*(len+2.5)),sr);
+var comp=oc.createDynamicsCompressor(),bus=oc.createGain(),rl=Math.floor(sr*2.2),rb=oc.createBuffer(2,rl,sr);
+for(var ch=0;ch<2;ch++){var d=rb.getChannelData(ch);for(var i=0;i<rl;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/rl,3.2)}
+var rv=oc.createConvolver();rv.buffer=rb;var wet=oc.createGain();wet.gain.value=.3;var out=oc.createGain();out.gain.value=.9;
+bus.connect(out);bus.connect(rv);rv.connect(wet);wet.connect(out);out.connect(comp);comp.connect(oc.destination);
+Au.ctx=oc;Au.bus=bus;playSong(0.01);Au.ctx=live;
+function fin(buf){var n=Math.floor(sr*len),loopBuf=live.createBuffer(2,n,sr);
+for(var ch=0;ch<2;ch++){var src=buf.getChannelData(ch),dst=loopBuf.getChannelData(ch);for(var i=0;i<n;i++)dst[i]=src[i];for(i=n;i<src.length&&i-n<n;i++)dst[i-n]+=src[i]}
+done(loopBuf)}
+var pr=oc.startRendering();if(pr&&pr.then)pr.then(fin);else oc.oncomplete=function(e){fin(e.renderedBuffer)}}
+function playLoop(){var s=Au.ctx.createBufferSource();s.buffer=Au.song;s.loop=true;s.connect(Au.master);s.start(0);Au.src=s}
 function bell(m,t,d){var c=Au.ctx,g=c.createGain(),len=Math.max(.9,d+.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.085,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+len);
 [[1,1],[2,.32],[3,.1],[4.01,.06]].forEach(function(p){var o=c.createOscillator(),pg=c.createGain();o.type='sine';o.frequency.value=hz(m)*p[0];pg.gain.value=p[1];o.connect(pg);pg.connect(g);o.start(t);o.stop(t+len+.05)});
 var o2=c.createOscillator(),g2=c.createGain();o2.type='triangle';o2.frequency.value=hz(m-12);g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(.035,t+.02);g2.gain.setTargetAtTime(0,t+d*.8,.08);o2.connect(g2);g2.connect(Au.bus);o2.start(t);o2.stop(t+d+.6);
@@ -471,8 +430,6 @@ if(CHORDS[ch].pc.indexOf(pc)<0)ch=['D','A','G'].filter(function(k){return CHORDS
 var tb=t0+i*BEAT,r=CHORDS[ch].root;bass(r,tb,.13);bass(r+12,tb+BEAT/2,.07);chordStab(ch,tb+BEAT/2);
 hit(tb,'shake');hit(tb+BEAT/2,'shake');if(i%2===1)hit(tb,'clap')}
 return total*BEAT}
-function loop(){if(!Au.started)return;var now=Au.ctx.currentTime;if(Au.next<now+.1)Au.next=now+.15;
-var len=playSong(Au.next);Au.next+=len;setTimeout(loop,Math.max(200,(Au.next-Au.ctx.currentTime-1.5)*1000))}
 var SILENT=new Audio('data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');SILENT.loop=true;SILENT.setAttribute('playsinline','');SILENT.volume=.01;
 function unlockAudio(){try{if('audioSession' in navigator)navigator.audioSession.type='playback'}catch(e){}
 try{var pr=SILENT.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
@@ -480,7 +437,7 @@ try{if(!Au.ctx)setup();if(Au.ctx.state!=='running')Au.ctx.resume();
 // a one-sample blip in the same tap fully wakes the audio on iOS
 var b=Au.ctx.createBuffer(1,1,22050),src=Au.ctx.createBufferSource();src.buffer=b;src.connect(Au.ctx.destination);src.start(0)}catch(e){}}
 function startSound(){try{unlockAudio();
-if(!Au.started){Au.started=true;loop()}
+if(!Au.started){Au.started=true;renderSong(function(buf){Au.song=buf;playLoop()})}
 Au.master.gain.cancelScheduledValues(0);Au.master.gain.setTargetAtTime(Au.on?.9:0,Au.ctx.currentTime,Au.on?2:.3)}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Au.ctx&&Au.ctx.state!=='running'&&Au.started)Au.ctx.resume()});
 $('mute').onclick=function(){if(!Au.started||(Au.ctx&&Au.ctx.state!=='running')){Au.on=true;startSound();$('mute').innerHTML=ICON_ON;$('sound').classList.add('hide');return}
@@ -495,16 +452,14 @@ pages.forEach(function(p){io.observe(p)});
 
 // ---------- the envelope opens by itself ----------
 function openInvite(){if(opened)return;opened=true;var env=$('env');env.classList.remove('back');void env.offsetWidth;env.classList.add('opening');
-var T=REDUCE?0:1;buildGarland();$('p1').classList.add('in');Fan.show();
+var T=REDUCE?0:1;pages[0].classList.add('in');
 setTimeout(function(){document.body.classList.add('opened');document.documentElement.classList.add('snap');$('dots').children[0].classList.add('on')},2300*T);
 setTimeout(function(){burst(innerWidth/2,innerHeight*.4,80)},2100*T)}
 function replayEnvelope(){if(!opened)return;opened=false;var env=$('env');document.documentElement.classList.remove('snap');
 env.classList.add('back');env.classList.remove('opening');
-document.body.classList.remove('opened');scrollTo(0,0);pages.forEach(function(p){p.classList.remove('in')});Fan.hide();$('cue').style.opacity='';
+document.body.classList.remove('opened');scrollTo(0,0);pages.forEach(function(p){p.classList.remove('in')});$('cue').style.opacity='';
 [].forEach.call($('dots').children,function(b){b.classList.remove('on')});setTimeout(openInvite,1600)}
-$('back').onclick=replayEnvelope;$('toCover').onclick=replayEnvelope;
-$('toTop').onclick=function(){pages.forEach(function(p,i){if(i)p.classList.remove('in')});$('p1').scrollIntoView({behavior:'smooth'})};
-addEventListener('resize',function(){if(opened)buildGarland()});
+$('back').onclick=replayEnvelope;
 setTimeout(openInvite,REDUCE?300:1400);
 // music can only start after a tap: browsers block sound until then
 (function(){var shown=false;setTimeout(function(){if(!Au.started){$('sound').classList.remove('hide');shown=true}},2800);
